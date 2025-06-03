@@ -4,6 +4,7 @@
 - [ ] link this project with tmatrix DPOLSIMUL git (which produces the required tables !)
 - [ ] put Tmatrix tables online so that every one can get them
 - [ ] put one MesoNh and one AROME example test files
+- [ ] check with A. Mary (installation via pip => package operadar) + T. Lestang (clean code + licence)
 
 
 # To do Cloe
