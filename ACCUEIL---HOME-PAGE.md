@@ -1,4 +1,4 @@
-# Description
+# Description of OPERADAR
 This radar forward operator is developed by the researchers of the National Centre for Meteorological Research (CNRM).
 
 The software is designed to compute synthetic dual-polarization variables as well as the specific attenuation at orthogonal polarizations in a 3D grid.
