@@ -45,9 +45,18 @@ Two executable named `Tmat` and `TmatInt` should have appeared. These executable
 
 Tables are created in a two-step process.
 1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
-2) This first table is red by `TmatInt` and an integration is performed, so new tables are created as a function of the hydrometeor content.
+2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://gmd.copernicus.org/articles/9/567/2016/) and [Taufour et al. (2024)](https://gmd.copernicus.org/articles/17/8773/2024/)). By default, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
 
-### Radar bands
+## a. Default configuration
+This mode creates the tables for a given frequency band and for all available hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
+
+To generate the tables in C band, at the root of the project, run :
+```
+./generate_tables.sh --default --band C
+```
+Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated with a C band radar and the ICE3 PSD.
+
+### Available radar bands
 | Name | Wavelength |
 |:----:|:----------:|
 |`W`| 3.15 mm |
@@ -56,7 +65,7 @@ Tables are created in a two-step process.
 |`C`| 53.2 mm |
 |`S`| 106.2 mm |
 
-### Hydrometeor types
+### Available hydrometeor types
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
 |`cc`| cloud water |
@@ -68,16 +77,7 @@ Tables are created in a two-step process.
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
-## a. Default configuration
-This mode allows to create the tables for one frequency band and for all hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
-
-To generate the tables in C band, at the root of the project, run :
-```
-./generate_tables.sh --default --band C
-```
-Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters.
-
-References :
+References
 - default options for C bands are based on David et al. 2025
 - default options for S bands are based on
 - default options for X bands are based on
