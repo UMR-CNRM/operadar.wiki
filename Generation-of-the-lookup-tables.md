@@ -55,10 +55,12 @@ To generate the tables in C band, at the root of the project, run :
 ```
 ./generate_tables.sh --default --band C
 ```
-Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated with a C band radar and the ICE3 PSD.
+Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
 ## b. Customed configuration
-To increase the program's flexibility, you have the ability to change 
+To increase the program's flexibility, you are allowed to modify, for each hydrometeor class or frequency band, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follow : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
+If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file.
+
 
 ### i. Available radar bands
 | Name | Wavelength |
