@@ -40,17 +40,16 @@ Now that a compiler is installed, in `tmatrix_generator/src/`, compile the Fortr
 make -f makefile_createTable
 make -f makefile_integrationOverPsd
 ```
-Two executable named `Tmat` and `TmatInt` should have appeared. These executable are launched by the shell script `generate_tables.sh` located at the root of the project. 
-In `generate_tables.sh`, the creation of the tables is parallelized, and each output of the loop over the hydrometeor types is redirected in a `{band}_{hydrometeor}.log` file in the `./log/` directory.
-Tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under `tmatrix_generator/tables/` directory.
+Two executable named `Tmat` and `TmatInt` should have appeared. These executable are launched by the shell script `generate_tables.sh` located at the root of the project. Thus, tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under the `tmatrix_generator/tables/` directory.
+<!--- In `generate_tables.sh`, the creation of the tables is parallelized, and each output of the loop over the hydrometeor types is redirected in a `{band}_{hydrometeor}.log` file in the `./log/` directory. ---> 
 
 Tables are created in a two-step process.
-1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of an hydrometeor class are computed and arranged in a first table by `Tmat`.
-2) This first table is read by `TmatInt` and an integration is performed
+1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
+2) This first table is red by `TmatInt` and an integration is performed, so new tables are created as a function of the hydrometeor content.
 
-By default, the integration is performed
+NOTE : 
 - Available radar bands : `C`, `S`, `X`, `W`, `K`
-- Available hydrometeor types : rain `rr`, cloud water `cc`, graupel `gg`, hail `hh`, snow `ss`, pristine ice `ii`, wet hail `wh`, wet snow `ws`, wet graupel `wg`.
+- Available hydrometeor types : rain `rr`, cloud water `cc`, graupel `gg`, hail `hh`, snow `ss`, pristine ice `ii`, wet hail `wh`, wet graupel `wg`.
 
 ## a. Default configuration
 This mode allows to create the tables for one frequency band and for all hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
