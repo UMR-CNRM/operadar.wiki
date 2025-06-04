@@ -40,12 +40,13 @@ Now that a compiler is installed, in `tmatrix_generator/src/`, compile the Fortr
 make -f makefile_createTable
 make -f makefile_integrationOverPsd
 ```
-Two executable named `Tmat` and `TmatInt` should have appeared. These executable are launched by the shell script `generate_tables.sh` located at the root of the project. Thus, tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under the `tmatrix_generator/tables/` directory.
+Two executable named `Tmat` and `TmatInt` should have appeared. Once it's done, check that they are both executable. If not, use `chmod u+x Tmat` and `chmod u+x TmatInt`.  
+These executable are launched by the shell script `generate_tables.sh` located at the root of the project. Thus, tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under the `tmatrix_generator/tables/` directory.
 <!--- In `generate_tables.sh`, the creation of the tables is parallelized, and each output of the loop over the hydrometeor types is redirected in a `{band}_{hydrometeor}.log` file in the `./log/` directory. ---> 
 
 Tables are created in a two-step process.
 1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
-2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://gmd.copernicus.org/articles/9/567/2016/) and [Taufour et al. (2024)](https://gmd.copernicus.org/articles/17/8773/2024/)). By default, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
+2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://gmd.copernicus.org/articles/9/567/2016/) and [Taufour et al. (2024)](https://gmd.copernicus.org/articles/17/8773/2024/)). Currently, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
 
 ## a. Default configuration
 This mode creates the tables for a given frequency band and for all available hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
@@ -77,7 +78,7 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
-### iii. References
+## c. References
 - default options for C bands are based on David et al. 2025
 - default options for S bands are based on
 - default options for X bands are based on
@@ -87,9 +88,6 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 # OLD
 
 
-1) Make sure you are in the `tmatrix_generator/` directory.
-2) The parametrization for each hydrometeor type (density, axis ratio, etc) is defined in a txt file that you may need to modify accordingly to your needs : `tmatrix_generator/param/TmatParam_(radarBand)(hydrometeorType)`
-3) To specify which radar band and hydrometeor types the lookup tables should be created, open `tmatrix_generator/src/Tmatrix.f`, search for `DO idtype` and `DO idband`. You can loop over all the band and hydrometeor types (`DO idxxx=minNumber,maxNumber`), or just a few combination of them, or only a single band and/or hydrometeor type (`DO idxxx=sameNumber,sameNumber`). In the following example, tables will be generated for C band only and for rain, snow, pristine ice, graupel, and wet graupel hydrometeor types.
    
 4) To compile the `Tmatrix.f` code and create the `Tmat` executable, just do :
    ```
