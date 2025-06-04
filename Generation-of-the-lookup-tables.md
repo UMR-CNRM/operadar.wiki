@@ -47,9 +47,26 @@ Tables are created in a two-step process.
 1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
 2) This first table is red by `TmatInt` and an integration is performed, so new tables are created as a function of the hydrometeor content.
 
-NOTE : 
-- Available radar bands : `C`, `S`, `X`, `W`, `K`
-- Available hydrometeor types : rain `rr`, cloud water `cc`, graupel `gg`, hail `hh`, snow `ss`, pristine ice `ii`, wet hail `wh`, wet graupel `wg`.
+### Radar bands
+| Name | Wavelength |
+|:----:|:----------:|
+|`W`| 3.15 mm |
+|`K`| 8.40 mm |
+|`X`| 31.9 mm |
+|`C`| 53.2 mm |
+|`S`| 106.2 mm |
+
+### Hydrometeor types
+| Shortcut | Corresponding type |
+|:--------:|:------------------:|
+|`cc`| cloud water |
+|`rr`| rain |
+|`gg`| graupel |
+|`hh`| hail |
+|`ss`| snow |
+|`ii`| pristine ice |
+|`wh`| wet hail |
+|`wg`| wet graupel |
 
 ## a. Default configuration
 This mode allows to create the tables for one frequency band and for all hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
