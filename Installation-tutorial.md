@@ -18,10 +18,19 @@ $ condam
    ```
    $ conda create -n myenv python=3.11
    ```
+or
+   ```
+   $ python3 -m venv ~/myenv
+   ```
 2) Activate the environment with
    ```
    $ conda activate myenv
    ```
+or 
+   ```
+   $ source ~/myenv/bin/activate
+   ```
+
 3) Install the following dependencies...
    ```
    $ conda install pandas xarray netCDF4 numpy h5py
