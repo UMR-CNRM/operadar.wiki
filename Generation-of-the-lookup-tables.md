@@ -57,6 +57,9 @@ To generate the tables in C band, at the root of the project, run :
 ```
 Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated with a C band radar and the ICE3 PSD.
 
+## b. Customed configuration
+To increase the program's flexibility, you have the ability to change 
+
 ### i. Available radar bands
 | Name | Wavelength |
 |:----:|:----------:|
@@ -84,66 +87,3 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 - default options for X bands are based on
 - default options for K bands are based on
 - default options for W bands are based on
-
-# OLD
-
-
-   
-4) To compile the `Tmatrix.f` code and create the `Tmat` executable, just do :
-   ```
-   make
-   ```
-   It should take a few moment to compile the code. Once it's done, check that `Tmat` is executable, and if not do :
-   ```
-   chmod u+x Tmat
-   ```
-
-5) You can now generate the lookup tables (for discrete diameters) for different hydrometeor types and different radar band ! 
-   ```
-   Tmat
-   ```
-   Each time you modify `Tmatrix.f`, you will need to update the `Tmat` executable with :
-   ```
-   make clean
-   make
-   ```
-### 3. Creation of the lookup tables for discrete hydrometeor contents (integration over the PSD)
-The previous step is mandatory, otherwise tables won't be created.
-1) Open `tmatrix_generator/src/TmatInt.f90` and search for `DO idtype` and `DO idband`.
-2) As in step 2.3, modify the loops to match those of `Tmatrix.f`. Given the previous example, we will have to loop over C band only and to loop over rain, snow, pristine ice, graupel, and wet graupel hydrometeor types.
-3) Search for the `CCLOUD` variable and update the wanted microphysics scheme for the integration over the PSD by changing the name.
-   ```fortran
-   CCLOUD="ICE3" ! Possible microphysics : "ICE3", "LIMA" or "LIMT"
-   ```
-4) No more modifications are required, you can now compile the code and create another executable (don't forget to check if it is executable) :
-   ```
-   make -f makeTmatInt
-   ```
-5) You can now generate the lookup tables for discrete hydrometeor contents ! 
-   ```
-   TmatInt
-   ```
-   Each time you modify `TmatInt.f90`, you will need to update the `TmatInt` executable with :
-   ```
-   make -f makeTmatInt clean
-   make 
-   ```
-
-### Executable (useful for sensitivity tests)
-An executable is provided to facilitate table generation for a single hydrometeor type but different parameters combinations. You still need to complete step 1.5 (select one or multiple radar band but **only one** hydrometeor type), and step 7.
-```
->>> $ ./execTmat.sh --help
-----------------------------------------
- Executable to create the lookup tables 
-----------------------------------------
-
-Usage: ./execTmat.sh -hydro HYDRO -af ARfunc -av ARvalue -c CANTING -dsty DSTYfunc -riming RIMING -diel DIELfunc
-
-  -hydro HYDRO   : rr, ii, gg, ss, tt, wg, hh, wh 
-  -af ARfunc     : AUds, CNST, BR02, RYdg, RYwg
-  -av ARvalue    : any value.
-  -c CANTING     : any value.
-  -dsty DSTYfunc : BR07, RHOX
-  -riming RIMING : any value starting from 1 (1=unrimed)
-  -diel DIELfunc : Liebe91, RY19dry, LBwetgr, MGwMA08
-```
