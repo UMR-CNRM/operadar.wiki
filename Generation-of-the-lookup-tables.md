@@ -56,7 +56,7 @@ To generate the tables in C band, at the root of the project, run :
 ```
 Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated with a C band radar and the ICE3 PSD.
 
-### Available radar bands
+### i. Available radar bands
 | Name | Wavelength |
 |:----:|:----------:|
 |`W`| 3.15 mm |
@@ -65,7 +65,7 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 |`C`| 53.2 mm |
 |`S`| 106.2 mm |
 
-### Available hydrometeor types
+### ii. Available hydrometeor types
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
 |`cc`| cloud water |
@@ -77,7 +77,7 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
-References
+### iii. References
 - default options for C bands are based on David et al. 2025
 - default options for S bands are based on
 - default options for X bands are based on
