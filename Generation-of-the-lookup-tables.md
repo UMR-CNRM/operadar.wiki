@@ -61,28 +61,6 @@ Tables will be stored under `tmatrix_generator/tables/default/`, and named after
 To increase the program's flexibility, you are allowed to modify, for each hydrometeor class or frequency band, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follow : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
 If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file.
 
-
-### i. Available radar bands
-| Name | Wavelength |
-|:----:|:----------:|
-|`W`| 3.15 mm |
-|`K`| 8.40 mm |
-|`X`| 31.9 mm |
-|`C`| 53.2 mm |
-|`S`| 106.2 mm |
-
-### ii. Available hydrometeor types
-| Shortcut | Corresponding type |
-|:--------:|:------------------:|
-|`cc`| cloud water |
-|`rr`| rain |
-|`gg`| graupel |
-|`hh`| hail |
-|`ss`| snow |
-|`ii`| pristine ice |
-|`wh`| wet hail |
-|`wg`| wet graupel |
-
 ## c. References
 - default options for C bands are based on David et al. 2025
 - default options for S bands are based on
