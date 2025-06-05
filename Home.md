@@ -12,7 +12,7 @@ To work properly `operadar` requires the following elements or files :
 * Lookup tables (created beforehand with the table generator executable). For colleagues at the CNRM, the tables can be found on Belenos at `/home/augros/TmatCoefInt_SCXW/`
 
 ### OUTPUT
-The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see ???? for more).
+The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see [Execution of the forward operator](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-the-forward-operator) for more).
 * X/Y grid horizontal coordinates (1D)
 * model pressure levels vertical coordinates (1D)
 * latitude/longitude fields (2D)
