@@ -1,4 +1,4 @@
-To work properly, the forward operator needs to have access to lookup tables. The codes that generate the tables are in Fortran, and require the installation of a Fortran compiler. There is one table per hydrometeor type and per frequency band.
+To work properly, the forward operator needs to have access to lookup tables. The codes that generate the tables are in Fortran, and require the installation of a Fortran compiler. There is one table per hydrometeor type and per frequency band (combinations among those available, see [here](https://github.com/UMR-CNRM/operadar/wiki#available-radar-bands)).
 
 # 1. Fortran compiler installation
 For this installation, we will use the `lapack` library.
@@ -35,33 +35,39 @@ For this installation, we will use the `lapack` library.
 
 # 2. Creation of the lookup tables
 
-Now that a compiler is installed, in `tmatrix_generator/src/`, compile the Fortran codes thanks to the makefiles. To do so, run these two commands :
+Now that a compiler is installed, in `tables_generator/src/`, compile the Fortran codes thanks to the makefiles. To do so, run these two commands :
 ```
 make -f makefile_createTable
 make -f makefile_integrationOverPsd
 ```
 Two executable named `Tmat` and `TmatInt` should have appeared. Once it's done, check that they are both executable. If not, use `chmod u+x Tmat` and `chmod u+x TmatInt`.  
-These executable are launched by the shell script `generate_tables.sh` located at the root of the project. Thus, tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under the `tmatrix_generator/tables/` directory.
-<!--- In `generate_tables.sh`, the creation of the tables is parallelized, and each output of the loop over the hydrometeor types is redirected in a `{band}_{hydrometeor}.log` file in the `./log/` directory. ---> 
+These executable are launched by the shell script `generate_tables.sh` located at the root of the project. Thus, tables can be generated for different frequency bands, either with the default configuration or your personal configuration. They are stored under the `tables_generator/tables/` directory.
+<!--- In `generate_tables.sh`, the creation of the tables is parallelized, and each output of the loop over the hydrometeor types is redirected to a `{band}_{hydrometeor}.log` file in the `./log/` directory. ---> 
 
 Tables are created in a two-step process.
 1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
 2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://gmd.copernicus.org/articles/9/567/2016/) and [Taufour et al. (2024)](https://gmd.copernicus.org/articles/17/8773/2024/)). Currently, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
 
 ## a. Default configuration
-This mode creates the tables for a given frequency band and for all available hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
+This mode creates the tables for a given frequency band and for all hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
 
 To generate the tables in C band, at the root of the project, run :
 ```
 ./generate_tables.sh --default --band C
 ```
-Tables will be stored under `tmatrix_generator/tables/default/`, and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
+Tables will be stored under `tables_generator/tables/default/` and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
-## b. Customed configuration
-To increase the program's flexibility, you are allowed to modify, for each hydrometeor class or frequency band, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follow : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
-If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file.
+## b. Customized configuration
+To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
+If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file. You can refer to the [next section](bla) to learn more about the available parameterizations.
 
-## c. References
+To use these customized files (e.g. for band C), run
+```
+./generate_tables.sh --newConf nameOfMyNewConf --band C
+```
+Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still named `TmatCoefInt_{mycrophysics}_{band}{hydrometeor}`.
+
+# Parameterization options and references
 - default options for C bands are based on David et al. 2025
 - default options for S bands are based on
 - default options for X bands are based on
