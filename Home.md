@@ -1,10 +1,10 @@
-# Description of OPERADAR
+# Description of the software
 This radar forward operator is developed by the researchers of the National Centre for Meteorological Research (CNRM).
 
 The software is designed to compute synthetic dual-polarization variables as well as the specific attenuation at orthogonal polarizations in a 3D grid.
 It is adapted to read and manipulate AROME and MesoNH model files and currently requires a repository of lookup tables.
 
-# INPUT/OUTPUT overview
+# OPERADAR in a glimpse
 ###  INPUT
 To work properly `operadar` requires the following elements or files : 
 * Model file (`.fa` for AROME files or `.nc` for MesoNH)
@@ -20,6 +20,28 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 * specific attenuation : $A_{H}$, $A_{v}$ (3D)
 * temperature, altitude, contents and concentrations fields (3D)
 * dataset attributes such as the horizontal resolution, the options used to compute the mixed-phase or simulate the radar data.
+
+### Available radar bands
+| Name | Wavelength |
+|:----:|:----------:|
+|`W`| 3.15 mm |
+|`K`| 8.40 mm |
+|`X`| 31.9 mm |
+|`C`| 53.2 mm |
+|`S`| 106.2 mm |
+
+### Available hydrometeor types
+| Shortcut | Corresponding type |
+|:--------:|:------------------:|
+|`cc`| cloud water |
+|`rr`| rain |
+|`gg`| graupel |
+|`hh`| hail |
+|`ss`| snow |
+|`ii`| pristine ice |
+|`wh`| wet hail |
+|`wg`| wet graupel |
+
 
 # Major updates
 ## June 2025
