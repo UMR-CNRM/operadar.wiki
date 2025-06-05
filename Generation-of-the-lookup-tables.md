@@ -87,12 +87,11 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 |`expDmin`| |all hydrometeors| |
 |`Fwmin`| |all hydrometeors| |
 
+***
 
-
-<p>
 <a name="rho-D_fig">
 <img src="https://github.com/user-attachments/assets/938d2079-e345-4049-842b-9b7fffd81e94">
-<strong>Figure 1 : Different density-diameter relationships implemented in OPERADAR. Diameters (x-axis) are in mm.</strong>
 </a>
-</p>
+**Figure 1 : Different density-diameter relationships implemented in OPERADAR. Diameters (x-axis) are in mm.**
+This figure has been realized with the online plot tool Desmos.
 
