@@ -73,14 +73,14 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 `TmatParam_{band}{hydrometeor}` are used to launch the creation of the tables for individual hydrometeor type and frequency band. All files contain the following parameterization options that you may want to adjust for a customized configuration of the radar forward operator. Please note that some options are only available for specific types of hydrometeor.
 
 | Key | Description | Available for | Options |
-|:---:|:---|:---|:---|
-|`canting`|Turn on/off the oscillation of the particle|all hydrometeor types|<ul><li>`nocant` = no canting</li><li>`analyt` = canting based on the analytical solutions of Ryzhkov et al. 2011</li></ul>|
-|`sigbeta`|Standard deviation of the canting angle. If canting is turned off, this parameter will have no effect|all hydrometeor types|Any float value (in degree)|
+| :---: | --- | --- | --- |
+|`canting`|Turn on/off the oscillation of the particle|all hydrometeor types|<ul><li>`nocant`= no canting</li><li>`analyt`= canting based on the analytical solutions of Ryzhkov et al. 2011</li></ul>|
+|`sigbeta`|Standard deviation of the canting angle.<br>If canting is turned off, this parameter will have no effect|all hydrometeor types|Any float value (in degree)|
 |`DIEL`|Dielectric function|all hydrometeor types|Any float value (in degree)|
 |`ARfunc`| Axis ratio function | | |
 |`ARcnst`| Axis ratio value | | |
-|`DSTYfunc`|Density function |<ol><li>`ss`</li><li>all other hydrometeors</li></ol>|<ol><li>`ss`</li><li>`RHOX`</li></ol>|
-|`Frim`|Fraction of riming|Only applicable for `ss`|This parameter is used in conjunction with the `DSTYfunc`.  |
+|`DSTYfunc`|Density function|all hydrometeor types|<ul><li>Only applicable for `ss` :<ul><li>`ZA05`= [Zawadzki et al. (2005)](https://doi.org/10.1175/JAS3563.1) --> the density formula is multiplied by `Frim` </li> <li>`BR07`= [Brandes et al. (2007)](https://doi.org/10.1175/JAM2489.1) climatological relationship</li> <li>`LS15`= [Leinonen and Szyrmer (2015)](https://doi.org/10.1002/2015EA000102) --> the selection of the model is based on `Frim` parameter. </li></ul></li><li>Applicable for all hydrometeors :<ul><li>`RHOX`= classic density calculation (mass/volume)</li></ul></li></ul>|
+|`Frim`|Degree of riming|Only applicable for `ss`|This parameter is used in conjunction with the `DSTYfunc`:<ul><li>Unrimed snow : `DSTYfunc=ZA05` or `DSTYfunc=LS15` + `Frim=1`</li><li>Rimed snow</li><ul><li>`DSTYfunc=ZA05` + `Frim>1` </li></ul></ul>|
 |`LAM`|Wavelength |all hydrometeor types|Any float value (in mm) that corresponds to the `band` argument.|
 |`ELEVmin`| | | |
 |`Tcmin`| | | |
