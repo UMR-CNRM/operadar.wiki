@@ -80,11 +80,19 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 |`ARfunc`| Axis ratio function |all hydrometeors| |
 |`ARcnst`| Axis ratio value |all hydrometeors| |
 |`DSTYfunc`|Density function|all hydrometeors|<ul><li>Only applicable for `ss` :<ul><li>`ZA05`= [Zawadzki et al. (2005)](https://doi.org/10.1175/JAS3563.1) --> the density formula is multiplied by `Frim` </li> <li>`BR07`= [Brandes et al. (2007)](https://doi.org/10.1175/JAM2489.1) climatological relationship</li> <li>`LS15`= [Leinonen and Szyrmer (2015)](https://doi.org/10.1002/2015EA000102) --> the selection of the model is based on `Frim` parameter. </li></ul></li><li>Applicable for all hydrometeors :<ul><li>`RHOX`= classic density calculation (mass/volume)</li></ul></li></ul>|
-|`Frim`|Degree of riming|`ss`|This parameter is used in conjunction with the `DSTYfunc`:<ul><li>Unrimed snow :</li><ul><li>`Frim=1` + `DSTYfunc=ZA05` or `DSTYfunc=LS15`</li></ul><li>Rimed snow :</li><ul><li>`Frim>1` + `DSTYfunc=ZA05` </li><li>`DSTYfunc=ZA05` + `Frim>1` </li></ul></ul>|
-|`LAM`|Wavelength |all hydrometeors|Any float value (in mm) that matches with the `band` argument.|
+|`Frim`|Degree of riming|`ss`|This parameter is used in conjunction with the `DSTYfunc`:<ul><li>Unrimed snow :</li><ul><li>`Frim = 1` + `DSTYfunc = ZA05` or `DSTYfunc = LS15`</li></ul><li>Rimed snow :</li><ul><li>`Frim > 1` + `DSTYfunc = ZA05` (see the green dashed curve for `Frim = 20` in <a href="#rho-D_fig">Figure 1</a>)</li><li>`DSTYfunc = ZA05` + `Frim > 1` </li></ul></ul>|
+|`LAM`|Wavelength|all hydrometeors|Any float value (in mm) that matches with the `band` argument.|
 |`ELEVmin`| |all hydrometeors| |
 |`Tcmin`| |all hydrometeors| |
 |`expDmin`| |all hydrometeors| |
 |`Fwmin`| |all hydrometeors| |
 
-![rho-D_relationships](https://github.com/user-attachments/assets/938d2079-e345-4049-842b-9b7fffd81e94)
+
+
+<p>
+<a name="rho-D_fig">
+<img src="https://github.com/user-attachments/assets/938d2079-e345-4049-842b-9b7fffd81e94">
+<strong>Figure 1 : Different density-diameter relationships implemented in OPERADAR. Diameters (x-axis) are in mm.</strong>
+</a>
+</p>
+
