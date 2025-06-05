@@ -42,7 +42,6 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
-
 # Major updates
 ## June 2025
 OPERADAR software now includes an executable to generate the lookup tables. The scattering coefficients stored in the tables are computed both in the Rayleigh approximation and using the T-matrix method (see [Mishchenko and Travis 1994](https://www.sciencedirect.com/science/article/pii/0030401894907315?via%3Dihub)).
