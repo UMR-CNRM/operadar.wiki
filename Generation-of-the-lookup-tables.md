@@ -73,7 +73,7 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 `TmatParam_{band}{hydrometeor}` are used to launch the creation of the tables for individual hydrometeor type and frequency band. All files contain the following parameterization options that you may want to adjust for a customized configuration of the radar forward operator. Please note that some options are only available for specific types of hydrometeor.
 
 | Key | Description | Available for | Options |
-|:---:|:--------|:-------|:-------------------|
+|:---:|:---|:---|:---|
 |`canting`|Turn on/off the oscillation of the particle|all hydrometeor types|<ul><li>`nocant` = no canting</li><li>`analyt` = canting based on the analytical solutions of Ryzhkov et al. 2011</li></ul>|
 |`sigbeta`|Standard deviation of the canting angle. If canting is turned off, this parameter will have no effect|all hydrometeor types|Any float value (in degree)|
 |`DIEL`|Dielectric function|all hydrometeor types|Any float value (in degree)|
