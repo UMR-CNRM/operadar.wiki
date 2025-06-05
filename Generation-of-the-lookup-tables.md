@@ -46,7 +46,7 @@ These executable are launched by the shell script `generate_tables.sh` located a
 
 Tables are created in a two-step process.
 1) For a range of temperature, elevation, liquid water fraction (if applicable) and diameters, scattering coefficients of each hydrometeor class are computed and arranged in a first table by `Tmat`.
-2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://gmd.copernicus.org/articles/9/567/2016/) and [Taufour et al. (2024)](https://gmd.copernicus.org/articles/17/8773/2024/)). Currently, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
+2) This first table is red by `TmatInt` and an integration over a given particle size distribution (PSD) is performed, so new tables are created as a function of the hydrometeor content. Here, the PSD is inherited from one the two French microphysics schemes : ICE3 (1-moment ; [Pinty and Jabouille, 1998](http://195.83.22.22/mesonh/dir_publication/pinty_jabouille_ams_ccp1998.pdf)) or LIMA (2-moments ; [Vié et al. (2016)](https://doi.org/10.5194/gmd-9-567-2016) and [Taufour et al. (2024)](https://doi.org/10.1002/qj.3283)). Currently, tables are generated twice (once with ICE3 PSD and once with LIMA PSD).
 
 ## a. Default configuration
 This mode creates the tables for a given frequency band and for all hydrometeor types (some might be unavailable depending on the chosen band), based on the default configuration files.  These files **should not** be modified.
@@ -57,9 +57,11 @@ To generate the tables in C band, at the root of the project, run :
 ```
 Tables will be stored under `tables_generator/tables/default/` and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
+NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
+
 ## b. Customized configuration
 To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
-If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file. You can refer to the [next section](bla) to learn more about the available parameterizations.
+If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file. You can refer to the next section to learn more about the available parameterizations.
 
 To use these customized files (e.g. for band C), run
 ```
@@ -68,8 +70,11 @@ To use these customized files (e.g. for band C), run
 Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still named `TmatCoefInt_{mycrophysics}_{band}{hydrometeor}`.
 
 # Parameterization options and references
-- default options for C bands are based on David et al. 2025
-- default options for S bands are based on
-- default options for X bands are based on
-- default options for K bands are based on
-- default options for W bands are based on
+`TmatParam_{band}{hydrometeor}` are used to launch the creation of the tables for individual hydrometeor type and frequency band. All files contain the following parameterization options that you may want to adjust for a customized configuration of the radar forward operator. Please note that some options are only available for specific types of hydrometeor.
+
+| Key | Description | Available for | Options |
+|:---:|:-----------:|:-------------:|:--------|
+|`canting`|Turn on/off the oscillation of the particle|all hydrometeor types|<ul><li>`nocant` = no canting</li><li>`analyt` = canting based on the analytical solutions of Ryzhkov et al. 2011</li></ul>|
+
+
+
