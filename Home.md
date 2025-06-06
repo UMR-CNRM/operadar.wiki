@@ -52,11 +52,9 @@ If you use operadar in a published work, please cite the following papers:
 
 * David, C., Augros, C., Vié, B., Bouttier, F., & Le Bastard, T. (2025). Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA 2-Moment Microphysics in AROME. EGUsphere, 1–46. https://doi.org/10.5194/egusphere-2025-685
 
+If the Tmatrix scattering is selected for the diffusion option, you should also cite the Fortran 77 T-matrix code that is included in the table_generator directory:
 
-
-
-
-
+* Mishchenko, M. I., & Travis, L. D. (1994). T-matrix computations of light scattering by large spheroidal particles. Optics Communications, 109(1), 16–21. http://www.sciencedirect.com/science/article/pii/0030401894907315
 
 
 
