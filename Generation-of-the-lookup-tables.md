@@ -76,7 +76,7 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 | :---: | --- | :---: | --- |
 |`canting`|Turn on/off the oscillation of the particle|all hydrometeors|<ul><li>`nocant`= no canting</li><li>`analyt`= canting based on the analytical solutions of Ryzhkov et al. 2011</li></ul>|
 |`sigbeta`|Standard deviation of the canting angle.<br>If canting is turned off, this parameter will have no effect|all hydrometeors|Any float value (in degree)|
-|`DIEL`|Dielectric function|all hydrometeors||
+|`DIEL`|Complex dielectric function|all hydrometeors|<ul><li>Only applicable for `rr` : `Liebe91` [Liebe et al. (1991)](https://doi.org/10.1007/BF01008897)</li> <li>Applicable for `ss`, `gg`, `ii`, `hh` : `RY19dry` [Ryzhkov et al. (2019)](https://doi.org/10.1007/978-3-030-05093-1_4)</li> <li>Applicable for wet hydrometeors (`wg`, `wh`) : `LBwetgr` [???](???)</li> <li>Applicable for all hydrometeors : `MGwMA08` [Matrosov (2008)](https://doi.org/10.1109/TGRS.2008.915757) using the Maxwell Garnett weighted rule</li></ul>|
 |`ARfunc`| Axis ratio function |all hydrometeors| |
 |`ARcnst`| Axis ratio value |all hydrometeors|Any float value (no unit)|
 |`DSTYfunc`|Density function|all hydrometeors|<ul><li>Only applicable for `ss` :<ul><li>`ZA05`= [Zawadzki et al. (2005)](https://doi.org/10.1175/JAS3563.1) --> the density formula is multiplied by `Frim` </li> <li>`BR07`= [Brandes et al. (2007)](https://doi.org/10.1175/JAM2489.1) climatological relationship</li> <li>`LS15`= [Leinonen and Szyrmer (2015)](https://doi.org/10.1002/2015EA000102) --> the selection of their density model (A or B) is based on `Frim` parameter. </li></ul></li><li>Applicable for all hydrometeors :<ul><li>`RHOX`= classic density calculation (mass/volume)</li></ul></li></ul>|
