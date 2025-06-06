@@ -18,7 +18,7 @@ $ condam
    ```
    $ conda create -n myenv python=3.11
    ```
-or
+   or
    ```
    $ python3 -m venv ~/myenv
    ```
@@ -26,7 +26,7 @@ or
    ```
    $ conda activate myenv
    ```
-or 
+   or 
    ```
    $ source ~/myenv/bin/activate
    ```
