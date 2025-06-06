@@ -17,7 +17,7 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 * model pressure levels vertical coordinates (1D)
 * latitude/longitude fields (2D)
 * dual-pol variables : $Z_{H}$, $Z_{DR}$, $K_{DP}$, $\rho_{HV}$ (3D)
-* specific attenuation : $A_{H}$, $A_{v}$ (3D)
+* specific attenuation : $A_{H}$, $A_{V}$ (3D)
 * temperature, altitude, contents and concentrations fields (3D)
 * dataset attributes such as the horizontal resolution, the options used to compute the mixed-phase or simulate the radar data.
 
@@ -29,6 +29,8 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`X`| 31.9 mm |
 |`C`| 53.2 mm |
 |`S`| 106.2 mm |
+
+Note that the K letter currently corresponds in fact to Ka band. 
 
 ### Available hydrometeor types
 | Shortcut | Corresponding type |
@@ -47,4 +49,4 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 OPERADAR software now includes an executable to generate the lookup tables. The scattering coefficients stored in the tables are computed both in the Rayleigh approximation and using the T-matrix method (see [Mishchenko and Travis 1994](https://www.sciencedirect.com/science/article/pii/0030401894907315?via%3Dihub)).
 
 ## April 2025
-OPERADAR software now handles Méso-NH model files
+OPERADAR software now handles Meso-NH model files
