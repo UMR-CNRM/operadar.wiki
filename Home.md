@@ -44,6 +44,22 @@ Note that the K letter currently corresponds in fact to Ka band.
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
+# How to cite the code
+
+If you use operadar in a published work, please cite the following papers:
+
+* Augros, C., Caumont, O., Ducrocq, V., Gaussiat, N., & Tabary, P. (2016). Comparisons between S, C, and X band polarimetric radar observations and convective-scale simulations of HyMeX first special observing period. Quarterly Journal of the Royal Meteorological Society, 142, Issue S1, 347–362. https://doi.org/10.1002/qj.2572
+
+* David, C., Augros, C., Vié, B., Bouttier, F., & Le Bastard, T. (2025). Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA 2-Moment Microphysics in AROME. EGUsphere, 1–46. https://doi.org/10.5194/egusphere-2025-685
+
+
+
+
+
+
+
+
+
 # Major updates
 ## June 2025
 OPERADAR software now includes an executable to generate the lookup tables. The scattering coefficients stored in the tables are computed both in the Rayleigh approximation and using the T-matrix method (see [Mishchenko and Travis 1994](https://www.sciencedirect.com/science/article/pii/0030401894907315?via%3Dihub)).
