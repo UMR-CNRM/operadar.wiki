@@ -1,7 +1,7 @@
 # To Do
 - [ ] find a way to read the ice concentration in AROME file ?
 - [ ] add the radar geometry option (with elevations and beam filtering with gaussian)
-- [ ] link this project with tmatrix DPOLSIMUL git (which produces the required tables !)
+- [x] link this project with tmatrix DPOLSIMUL git (which produces the required tables !)
 - [ ] put Tmatrix tables online so that every one can get them (linked with David et al 2025 ?)
 - [ ] put one MesoNh and one AROME example test files
 - [ ] check with A. Mary (installation via pip => package operadar) + T. Lestang (clean code)
