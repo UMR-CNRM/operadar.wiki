@@ -67,7 +67,7 @@ To use these customized files (e.g. for band C), run
 ```
 ./generate_tables.sh --newConf nameOfMyNewConf --band C
 ```
-Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still named `TmatCoefInt_{mycrophysics}_{band}{hydrometeor}`.
+Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still named `TmatCoefInt_{microphysics}_{band}{hydrometeor}`.
 
 # Parameterization options and references
 `TmatParam_{band}{hydrometeor}` are used to launch the creation of the tables for individual hydrometeor type and frequency band. All files contain the following parameterization options that you may want to adjust for a customized configuration of the radar forward operator. Please note that some options are only available for specific types of hydrometeor.
