@@ -1,7 +1,25 @@
 ## Forward operator configuration file
 The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. 
 
+## Activate your environment
+```
+conda activate myenv
+```
+or
+```
+source myvenv/bin/activate
+```
+If you forgot the name of your environment, you can list the available environments, for conda:
+``
+conda env list
+``
+or for venv:
+``
+find $HOME -name "*activate" -type f
+``
+
 ## Quick execution in a terminal (suitable for 1 file at a time)
+
 The script `exec_operadar.sh` wraps the execution of the Python code. To show the help :
 ```
 >>> $ ./exec_operadar.sh -h
