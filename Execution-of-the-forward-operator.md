@@ -28,7 +28,8 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
   -f FILENAME : Only the filename. Please use the config file to provide the path to access the file.
   -c CONFIG   : Before running the code, you need to create a configuration file in ./configFiles/ based on the template provided.
   --verbose   : Optional, show more details if activated (default value: False)
-
+  --append    : Optional, append the computed dual-polarimetric fields into the input file (default value: False)
+                /!\ If this option is activated, no netcdf output file will be saved.
 ```
 ## Inside another Python program (ideal for multiple file)
 The user can work with multiple files, if desired. Here is a way of doing so.
