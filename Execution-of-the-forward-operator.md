@@ -1,7 +1,7 @@
-## Forward operator configuration file
+# Configuration file
 The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
 
-## Activate your environment
+# Activate your environment
 It is advised to use a virtual environment. See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run one of the following command :
 ```
 $ conda activate myenv         <--- virtual env created with anaconda
@@ -13,7 +13,7 @@ conda env list                        <--- for conda
 find $HOME -name "*activate" -type f  <--- for pyenv
 ```
 
-## Quick execution in a terminal (suitable for 1 file at a time)
+# Quick execution in a terminal (suitable for 1 file at a time)
 
 The script `exec_operadar.sh` wraps the execution of the Python code. To show the help :
 ```
@@ -31,9 +31,9 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
   --append    : Optional, append the computed dual-polarimetric fields into the input file (default value: False)
                 /!\ If this option is activated, no netcdf output file will be saved.
 ```
-## Inside another Python program (ideal for multiple file)
+# Inside another Python program (ideal for multiple file)
 The user can work with multiple files, if desired. Here is a way of doing so.
-### Simple tutorial
+## Simple tutorial
 1) In another python code (let say `operadar_multi.py`), call `operadar()` function :
    ```python
    from operadar.forward_operator import operadar
@@ -71,7 +71,7 @@ The user can work with multiple files, if desired. Here is a way of doing so.
                                               )
       ```
 
-### `operadar()` parameters
+## `operadar()` parameters
 This code has been designed so the user can loop on multiple files and eventually with varying configurations over files that share common config parameters. Thus, all the configuration parameters can be overwritten when calling `operadar()`. When arguments are optional, the default value is always read in the last copied configuration file :
 
 | Parameter      | Status | Description |
@@ -94,7 +94,7 @@ This code has been designed so the user can loop on multiple files and eventuall
 
 
 
-## <a name="2gofurther"></a>To go further
+# <a name="2gofurther"></a>To go further
 - `radar_band` and `read_tables` : the Tmatrix lookup tables are red once, for the radar band set in the config file, at the beginning of the code. To save computation time, it is not necessary to read the tables as long as the radar band remains the same, and thus, `read_tables` is automatically set to `False` after the first iteration that produces an output file. If you want to change the radar band over the iterations, you must also set `read_tables=True`. Based on the tutorial :
    ```python
       import itertools
