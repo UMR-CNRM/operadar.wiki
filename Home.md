@@ -44,17 +44,17 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`wh`| wet hail |
 |`wg`| wet graupel |
 
-# How to cite the code
+# How to cite
 
-If you use operadar in a published work, please cite the following papers:
+If you use `operadar` in a published work, please cite the following papers:
 
-* Augros, C., Caumont, O., Ducrocq, V., Gaussiat, N., & Tabary, P. (2016). Comparisons between S, C, and X band polarimetric radar observations and convective-scale simulations of HyMeX first special observing period. Quarterly Journal of the Royal Meteorological Society, 142, Issue S1, 347–362. https://doi.org/10.1002/qj.2572
+* Augros, C., Caumont, O., Ducrocq, V., Gaussiat, N., & Tabary, P. (2016). Comparisons between S, C, and X band polarimetric radar observations and convective-scale simulations of HyMeX first special observing period. Quarterly Journal of the Royal Meteorological Society, 142, Issue S1, 347–362. [https://doi.org/10.1002/qj.2572](https://doi.org/10.1002/qj.2572)
 
-* David, C., Augros, C., Vié, B., Bouttier, F., & Le Bastard, T. (2025). Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA 2-Moment Microphysics in AROME. EGUsphere, 1–46. https://doi.org/10.5194/egusphere-2025-685
+* David, C., Augros, C., Vié, B., Bouttier, F., & Le Bastard, T. (2025). Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA 2-Moment Microphysics in AROME. EGUsphere, 1–46. [https://doi.org/10.5194/egusphere-2025-685](https://doi.org/10.5194/egusphere-2025-685)
 
 You should also cite the Fortran 77 T-matrix code that is employed to generate the scattering coefficients with the T-matrix method:
 
-* Mishchenko, M. I., & Travis, L. D. (1994). T-matrix computations of light scattering by large spheroidal particles. Optics Communications, 109(1), 16–21. http://www.sciencedirect.com/science/article/pii/0030401894907315
+* Mishchenko, M. I., & Travis, L. D. (1994). T-matrix computations of light scattering by large spheroidal particles. Optics Communications, 109(1), 16–21. [http://www.sciencedirect.com/science/article/pii/0030401894907315](http://www.sciencedirect.com/science/article/pii/0030401894907315)
 
 
 
