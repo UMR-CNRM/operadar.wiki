@@ -60,7 +60,7 @@ Tables will be stored under `tables_generator/tables/default/` and named after t
 NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
 
 ## b. Customized configuration
-To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_{band}{hydrometeor}_default` files.  
+To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_*_default` files.  
 If you take a closer look at the `TmatParam_Crr` file, you will see that all options are filled in, and are similar to the default configuration file. You can refer to the next section to learn more about the available parameterizations.
 
 To use these customized files (e.g. for band C), run
