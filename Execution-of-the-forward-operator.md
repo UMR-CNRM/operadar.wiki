@@ -13,9 +13,8 @@ conda env list                        <--- for conda
 find $HOME -name "*activate" -type f  <--- for pyenv
 ```
 
-# Quick execution in a terminal (suitable for 1 file at a time)
-
-The script `exec_operadar.sh` wraps the execution of the Python code. To show the help :
+# Quick execution
+This method is suitable for one file at a time and runs in a terminal thanks to the script `exec_operadar.sh`, that wraps the execution of the Python code. To show the help :
 ```
 >>> $ ./exec_operadar.sh -h
 
@@ -31,10 +30,11 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
   --append    : Optional, append the computed dual-polarimetric fields into the input file (default value: False)
                 /!\ If this option is activated, no netcdf output file will be saved.
 ```
-# Inside another Python program (ideal for multiple file)
-The user can work with multiple files, if desired. Here is a way of doing so.
-## Simple tutorial
-1) In another python code (let say `operadar_multi.py`), call `operadar()` function :
+
+# Call `operadar()`
+`operadar()` can be called inside any python program. This method is best adapted to users who want to work with multiple files or with varying parameters/configuration across file(s). Here is a way of doing so to loop over multiple files.
+
+1) In a novel python script, import `operadar` function :
    ```python
    from operadar.forward_operator import operadar
    ```
@@ -46,7 +46,7 @@ The user can work with multiple files, if desired. Here is a way of doing so.
    os.system(f'cp ./configFiles/{configFileName}.py operadar/operadar_conf.py')  
    ```
 
-3) The user must then create a list of file. It can be done by hand or within a loop if the number of file is huge.
+3) Let's create a list of file. It can be done by hand or within a loop if the number of file is huge.
    ```python
    fname_list = ['historic.arome.franmg-01km30+0006:00.fa',
                  'historic.arome.franmg-01km30+0006:05.fa',
@@ -71,8 +71,8 @@ The user can work with multiple files, if desired. Here is a way of doing so.
                                               )
       ```
 
-## `operadar()` parameters
-This code has been designed so the user can loop on multiple files and eventually with varying configurations over files that share common config parameters. Thus, all the configuration parameters can be overwritten when calling `operadar()`. When arguments are optional, the default value is always read in the last copied configuration file :
+# `operadar()` arguments
+This software has been designed so the user can loop on multiple files and eventually with varying configurations over files that share common config parameters. Thus, all the configuration parameters can be overwritten when calling `operadar()`. When arguments are optional, the default value is always red in the last copied configuration file :
 
 | Parameter      | Status | Description |
 | -----------    | ----------- | ----------- |
