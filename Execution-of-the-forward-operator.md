@@ -11,7 +11,7 @@ If you forgot the name of your environment, you can list the available environme
 ``
 conda env list                        <--- for conda
 find $HOME -name "*activate" -type f  <--- for pyenv
-
+```
 ## Quick execution in a terminal (suitable for 1 file at a time)
 
 The script `exec_operadar.sh` wraps the execution of the Python code. To show the help :
