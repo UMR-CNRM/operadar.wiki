@@ -1,22 +1,16 @@
 ## Forward operator configuration file
-The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. 
+The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
 
 ## Activate your environment
+It is advised to use a virtual environment. See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run one of the following command :
 ```
-conda activate myenv
+$ conda activate myenv         <--- virtual env created with anaconda
+$ source myvenv/bin/activate   <--- virtual env created with pyenv
 ```
-or
-```
-source myvenv/bin/activate
-```
-If you forgot the name of your environment, you can list the available environments, for conda:
+If you forgot the name of your environment, you can list the available environments with :
 ``
-conda env list
-``
-or for venv:
-``
-find $HOME -name "*activate" -type f
-``
+conda env list                        <--- for conda
+find $HOME -name "*activate" -type f  <--- for pyenv
 
 ## Quick execution in a terminal (suitable for 1 file at a time)
 
