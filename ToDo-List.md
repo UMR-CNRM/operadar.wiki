@@ -5,7 +5,7 @@
 - [ ] put Tmatrix tables online so that every one can get them (linked with David et al 2025 ?)
 - [ ] put one MesoNh and one AROME example test files
 - [ ] check with A. Mary (installation via pip => package operadar) + T. Lestang (clean code)
-- [ ] Add "How to cite this code"
+- [x] Add "How to cite this code"
 
 
 # To do Cloe
