@@ -83,7 +83,7 @@ Tables will be stored under `tables_generator/tables/nameOfMyNewConf/` and still
 |`Frim`|Degree of riming|`ss`|This parameter is used in conjunction with the `DSTYfunc` (when applicable):<ul><li>Unrimed snow :</li><ul><li>`Frim=1` + `DSTYfunc=ZA05` (green plain curve in <a href="#rho-D_fig">Figure 1</a>) or `DSTYfunc=LS15` (red plain curve in <a href="#rho-D_fig">Figure 1</a>)</li></ul><li>Rimed snow :</li><ul><li>`Frim > 1` + `DSTYfunc=ZA05` (e.g. green dashed curve for `Frim=20` in <a href="#rho-D_fig">Figure 1</a>)</li><li>`1<Frim<3` + `DSTYfunc=LS15` : use the formula of model A (red dashed curve in <a href="#rho-D_fig">Figure 1</a>)</li><li>`Frim>3` + `DSTYfunc=LS15` : use the formula of model B (red pointed curve, not visible in <a href="#rho-D_fig">Figure 1</a>)</li></ul></ul>|
 |`LAM`|Wavelength|all hydrometeors|Any float value (in mm) that matches with the `band` argument (second line in the configuration file).|
 
-**N.B.** The parameters `ELEV`, `Tc`, `expD`, `Fw` + `min`, `max` or `step` (e.g. `ELEVmin` `ELEVmax` `ELEVstep`) are used to compute the scattering coefficients over a range of elevations, temperatures, diameters, and liquid water fraction. For instance, `ELEVmin=0` `ELEVmax=90` `ELEVstep=90` will produce tables with only `0` or `90°` elevation angles (simulate horizontal or vertical pointing radar). 
+:hammer: **N.B.** The parameters `ELEV`, `Tc`, `expD`, `Fw` + `min`, `max` or `step` (e.g. `ELEVmin` `ELEVmax` `ELEVstep`) are used to compute the scattering coefficients over a range of elevations, temperatures, diameters, and liquid water fraction. For instance, `ELEVmin=0` `ELEVmax=90` `ELEVstep=90` will produce tables with only `0` or `90°` elevation angles (simulate horizontal or vertical pointing radar). 
 
 ***
 
