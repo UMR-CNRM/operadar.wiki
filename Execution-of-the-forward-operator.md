@@ -10,6 +10,7 @@ $ source myvenv/bin/activate   <--- virtual env created with pyenv
 ```
 If you forgot the name of your environment, you can list the available environments with :
 ```
+condam
 conda env list                        <--- for conda
 find $HOME -name "*activate" -type f  <--- for pyenv
 ```
