@@ -32,6 +32,7 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
   --append    : Optional, append the computed dual-polarimetric fields into the input file (default value: False)
                 /!\ If this option is activated, no netcdf output file will be saved.
 ```
+CAREFUL : `-f` and `-c` arguments only expect the file names (+ with the associated extension). **Do not** provide the whole path to file.
 
 # Call `operadar()`
 `operadar()` can be called inside any python program. This method is best adapted to users who want to work with multiple files or with varying parameters/configuration across file(s). Here is a way of doing so to loop over multiple files.
