@@ -30,7 +30,7 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`C`| 53.2 mm |
 |`S`| 106.2 mm |
 
-**NOTE :** the `K` band currently corresponds to Ka band. 
+:pencil2: **NOTE :** the `K` band currently corresponds to Ka band. 
 
 ### Available hydrometeor types
 | Shortcut | Corresponding type |
