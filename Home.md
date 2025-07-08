@@ -21,7 +21,8 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 * temperature, altitude, contents and concentrations fields (3D)
 * dataset attributes such as the horizontal resolution, the options used to compute the mixed-phase or simulate the radar data.
 
-### Available radar bands :satellite: 
+### Available radar bands
+Please note that the `K` band currently corresponds to Ka band. :satellite: 
 | Name | Wavelength |
 |:----:|:----------:|
 |`W`| 3.15 mm |
@@ -30,9 +31,8 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`C`| 53.2 mm |
 |`S`| 106.2 mm |
 
-:pencil2: **NOTE :** the `K` band currently corresponds to Ka band. 
-
-### Available hydrometeor types :snowflake: 
+### Available hydrometeor types
+Based on the most commonly available hydrometeor classes. :snowflake:
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
 |`cc`| cloud water |
