@@ -4,6 +4,7 @@ The user must set up, beforehand, a configuration file based on the template pro
 # Activate your environment
 It is advised to use a virtual environment. See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run one of the following command :
 ```
+$ condam
 $ conda activate myenv         <--- virtual env created with anaconda
 $ source myvenv/bin/activate   <--- virtual env created with pyenv
 ```
