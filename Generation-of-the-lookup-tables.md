@@ -31,7 +31,7 @@ For this installation, we will use the `lapack` library.
    ```shell
    LIBS = -L ./libFortran/lapack -llapack -lrefblas
    ```
-   NOTE : You can install `lapack` wherever you like, but you need to check that the path specified in both files corresponds to your installation.
+   :pencil2: NOTE : You can install `lapack` wherever you like, but you need to check that the path specified in both files corresponds to your installation.
 
 # 2. Creation of the lookup tables
 
@@ -57,7 +57,7 @@ To generate the tables in C band, at the root of the project, run :
 ```
 Tables will be stored under `tables_generator/tables/default/` and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
-NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
+:pencil2: NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
 
 ## b. Customized configuration
 To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_*_default` files.  
