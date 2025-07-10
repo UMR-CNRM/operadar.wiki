@@ -1,7 +1,5 @@
 # Configuration file
-The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
-
-The different options in the configuration file are described below:
+The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained below:
 
 | Parameter      | Description |
 | -----------    | ----------- |
