@@ -9,7 +9,13 @@ It is adapted to read and manipulate AROME and MesoNH model files and currently 
 To work properly `operadar` requires the following elements or files : 
 * Model file (`.fa` for AROME files or `.nc` for MesoNH)
 * Configuration file
-* Lookup tables (created beforehand with the table generator executable). For colleagues at the CNRM, the tables can be found on Belenos at `/home/augros/TmatCoefInt_SCXKaW/`
+* Lookup tables (created beforehand with the table generator executable). 
+
+### Get the tables
+* you can generate the tables using the operadar/generate_tables.sh
+* you can get tables on belenos at `/home/augros/TmatCoefInt_SCXKaW/`
+* on lustre at `/cnrm/precip/users/augros/TmatCoefInt_SCXKaW`
+* or contact clotilde.augros@meteo.fr
 
 ### OUTPUTs
 The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see [Execution of the forward operator](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-the-forward-operator) for more).
