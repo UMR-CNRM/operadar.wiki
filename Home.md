@@ -11,12 +11,6 @@ To work properly `operadar` requires the following elements or files :
 * Configuration file
 * Lookup tables (created beforehand with the table generator executable). 
 
-### Get the tables
-* you can generate the tables using the operadar/generate_tables.sh
-* you can get tables on belenos at `/home/augros/TmatCoefInt_SCXKaW/`
-* on lustre at `/cnrm/precip/users/augros/TmatCoefInt_SCXKaW`
-* or contact clotilde.augros@meteo.fr
-
 ### OUTPUTs
 The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see [Execution of the forward operator](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-the-forward-operator) for more).
 * X/Y grid horizontal coordinates (1D)
@@ -26,6 +20,13 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 * specific attenuation : $A_{H}$, $A_{V}$ (3D)
 * temperature, altitude, contents and concentrations fields (3D)
 * dataset attributes such as the horizontal resolution, the options used to compute the mixed-phase or simulate the radar data.
+
+### How to get the tables
+* you can generate the tables using the operadar/generate_tables.sh
+* you can get the tables on
+  * Belenos (HPC) at `/home/augros/TmatCoefInt_SCXKaW/`
+  * Lustre (Météo-France internal server) at `/cnrm/precip/users/augros/TmatCoefInt_SCXKaW`
+* or by contacting clotilde.augros@meteo.fr
 
 ### Available radar bands
 Please note that the `K` band currently corresponds to Ka band. :satellite: 
