@@ -70,7 +70,7 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
       for fname in fname_list :
          read_tables,dict_Tmatrix = operadar(filename=fname,
                                               read_tables=read_tables,
-                                              Tmatrix_params=dict_Tmatrix,
+                                              tables_content=dict_Tmatrix,
                                               get_more_details=True
                                               )
       ```
