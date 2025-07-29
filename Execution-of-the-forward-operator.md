@@ -44,9 +44,10 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
 
 2) The configuration file need to be copied beforehand under the name and location `operadar/operadar_conf.py`, so the module can access the settings.
    ```python
-   import os
-   configFileName = 'my_conf_file' # based on the template provided
-   os.system(f'cp ./configFiles/{configFileName}.py operadar/operadar_conf.py')  
+   import shutil
+   config_file = './configFiles/my_conf_file.py' # based on the template provided
+   operadar_destination = './operadar/operadar_conf.py'
+   shutil.copyfile(config_file, operadar_destination)
    ```
 
 3) Let's create a list of file. It can be done by hand or within a loop if the number of file is huge.
