@@ -9,7 +9,7 @@ For this installation, we will use the `lapack` library.
    cd libFortran
    git clone https://github.com/Reference-LAPACK/lapack.git
    ```
-2) To compile the library, you need a `make.inc` file. Multiple examples of such a configuration file are available in the `INSTALL` folder, or you can simply use the `make.inc.example`. Still in the `lapack/` directory do :
+2) To compile the library, you need a `make.inc` file. Multiple examples of such a configuration file are available in the `INSTALL` folder, or you can simply use the `make.inc.example`. Go to the `lapack/` directory and do :
    ```
    cp make.inc.example make.inc
    make
