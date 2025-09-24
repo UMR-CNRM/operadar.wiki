@@ -1,8 +1,12 @@
 # Description of the software
-This radar forward operator is developed by the researchers of the National Centre for Meteorological Research (CNRM).
+OPERADAR "Observation oPErator for polarimetric RADAR" is developed at CNRM (National Centre for Meteorological Research) 
+to compute synthetic dual-polarization radar variables from model fields in a 3D grid.
 
-The software is designed to compute synthetic dual-polarization variables as well as the specific attenuation at orthogonal polarizations in a 3D grid.
-It is adapted to read and manipulate AROME and MesoNH model files and currently requires a repository of lookup tables.
+The computed variables include reflectivity, differential reflectivity, specific differential phase, cross-correlation coefficient, and specific attenuation at horizontal and vertical polarizations.
+
+It is adapted to read AROME and MesoNH atmospheric model files, and the current available options (mass-density relations, particle size distributions) are consistent with the microphysics options currently available for these models.
+
+The software requires a repository of lookup tables.
 
 # OPERADAR in a glimpse
 ###  INPUTs
