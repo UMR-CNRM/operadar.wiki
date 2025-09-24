@@ -4,9 +4,9 @@ to compute synthetic dual-polarization radar variables from model fields in a 3D
 
 The computed variables include reflectivity, differential reflectivity, specific differential phase, cross-correlation coefficient, and specific attenuation at horizontal and vertical polarizations.
 
-It is adapted to read AROME and MesoNH atmospheric model files, and the current available options (mass-density relations, particle size distributions) are consistent with the microphysics options currently available for these models.
+It is adapted to read AROME and MesoNH atmospheric model files, and the available options (mass-density relations, particle size distributions) are consistent with the microphysics options currently available for these models.
 
-The software requires a repository of lookup tables.
+OPERADAR is used for research applications, mainly for the evaluation of AROME and MesoNH microphysics schemes in the polarimetric radar space.
 
 # OPERADAR in a glimpse
 ###  INPUTs
