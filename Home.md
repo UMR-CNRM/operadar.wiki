@@ -28,7 +28,7 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 ### How to get the tables
 * you can generate the tables using the operadar/generate_tables.sh
 * you can get the tables on
-  * Belenos (HPC) at `/home/augros/TmatCoefInt_SCXKaW/`
+  * HPC at `/home/augros/TmatCoefInt_SCXKaW/`
   * Lustre (Météo-France internal server) at `/cnrm/precip/users/augros/TmatCoefInt_SCXKaW`
 * or by contacting clotilde.augros@meteo.fr
 
