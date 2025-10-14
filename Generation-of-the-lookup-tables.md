@@ -55,6 +55,10 @@ To generate the tables in C band, at the root of the project, run :
 ```
 ./generate_tables.sh --default --band C
 ```
+or
+```
+nohup ./generate_tables.sh --default --band C > resuCband 2>&1 &
+```
 Tables will be stored under `tables_generator/tables/default/` and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
 :pencil2: NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
