@@ -16,23 +16,18 @@ find $HOME -name "*activate" -type f  <--- for pyenv
 ```
 
 # Quick execution
-This method is suitable for one file at a time and runs in a terminal thanks to the script `exec_operadar.sh`, that wraps the execution of the Python code. To show the help :
+OPERADAR comes with a command line interface. This method is suitable for one file at a time and runs in a terminal. To show the help :
 ```
->>> $ ./exec_operadar.sh -h
+>>> $ python3 -m operadar --help
 
-----------------------------------------------------------------
- This radar forward operator is developped at the CNRM, France. 
-----------------------------------------------------------------
+usage: __main__.py [-h] [--append] [--verbose] filename config
 
-Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
+OPERADAR
 
-  -f FILENAME : Only the filename. Please use the config file to provide the path to access the file.
-  -c CONFIG   : Before running the code, you need to create a configuration file in ./configFiles/ based on the template provided.
-  --verbose   : Optional, show more details if activated (default value: False)
-  --append    : Optional, append the computed dual-polarimetric fields into the input file (default value: False)
-                /!\ If this option is activated, no netcdf output file will be saved.
+positional arguments:
+  filename    Only the name of the input file, not the entire path. Please use the config file to provide the path to access the file.
+  config      Name of the configuration file. Before running the code, you need to create a configuration file in ./configFiles/ based on the template provided.
 ```
-:warning: `-f` and `-c` arguments only expect the file names (+ with the associated extension). **Do not** provide the whole path to file.
 
 # Call `operadar()`
 `operadar()` can be called inside any python program. This method is best adapted to users who want to work with multiple files or with varying parameters/configuration across file(s). Here is a way of doing so.
