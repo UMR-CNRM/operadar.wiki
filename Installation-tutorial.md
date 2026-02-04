@@ -28,6 +28,8 @@ This guide provides **copy-paste safe** installation instructions using either:
 
 ```bash
 git clone https://github.com/UMR-CNRM/operadar.git
+```
+```bash
 cd operadar
 ```
 
