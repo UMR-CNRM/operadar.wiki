@@ -24,12 +24,36 @@ This guide provides **copy-paste safe** installation instructions using either:
 
 ---
 
-## Clone the Repository
+## SSH Setup for GitHub (Minimal)
+
+1. **Check for existing SSH keys**:
 
 ```bash
-git clone https://github.com/UMR-CNRM/operadar.git
+ls -al ~/.ssh
 ```
+
+2. **Generate a new SSH key** (default filename `~/.ssh/id_rsa`):
+
 ```bash
+ssh-keygen
+```
+
+Press **Enter** to accept the default file location and optionally set a passphrase.
+
+3. **Copy the public key** to GitHub:
+
+```bash
+cat ~/.ssh/id_rsa.pub
+```
+
+Paste the output in **GitHub > Settings > SSH and GPG keys > New SSH key**.
+
+---
+
+## Clone the Repository (SSH)
+
+```bash
+git clone git@github.com:UMR-CNRM/operadar.git
 cd operadar
 ```
 
@@ -70,8 +94,6 @@ deactivate
 
 ## Option B — Install with `conda` / `mamba` (recommended on HPC)
 
-This is the **most robust option** on clusters and institutional systems.
-
 ```bash
 conda create -n operadar_env python=3.11 -y
 conda activate operadar_env
@@ -93,8 +115,6 @@ conda deactivate
 
 ## Running OPERADAR
 
-After installation, OPERADAR can be run using a configuration file:
-
 ```bash
 python -m operadar <input_filename_without_path> <config_file> [--append] [--verbose]
 ```
@@ -111,13 +131,9 @@ python -m operadar input_data configFiles/template.py --verbose
 
 ### ❌ `externally-managed-environment` error
 
-If you see:
-
 ```text
 error: externally-managed-environment
 ```
-
-This means `pip` is trying to install packages into a **system-managed Python**.
 
 ✔️ Solution:
 
