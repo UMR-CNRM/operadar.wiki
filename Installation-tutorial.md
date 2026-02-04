@@ -54,6 +54,8 @@ Paste the output in **GitHub > Settings > SSH and GPG keys > New SSH key**.
 
 ```bash
 git clone git@github.com:UMR-CNRM/operadar.git
+```
+```bash
 cd operadar
 ```
 
