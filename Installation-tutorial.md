@@ -1,120 +1,150 @@
-# **OPERADAR Installation Guide**
+# OPERADAR — Installation Guide
 
-The OPERADAR software can be installed as a package on any server or locally. It is recommended to use a virtual environment for installation. Below are step-by-step instructions for installing OPERADAR, including quick copy-paste options.
+OPERADAR can be installed locally or on compute servers using a Python virtual environment.
+We strongly recommend **not** installing it into a system-wide Python.
 
----
+This guide provides **copy-paste safe** installation instructions using either:
 
-## **Prerequisites**
-- Python 3.11 or higher is required.
-- Virtual environment management tools like `conda`, `venv`, or `mamba` are recommended.
-
-**Note for HPCs at Météo-France:**  
-Before installation, create a `.gitconfig` file in your home directory with the following content:
-```
-[http]
-       sslVerify = false
-```
-Also, deactivate any pre-installed `conda` environment:
-```bash
-$ conda deactivate
-```
-## **Clone the OPERADAR Repository**  
-   Clone the repository and navigate into it:  
-   ```bash
-   git clone https://github.com/UMR-CNRM/operadar.git
-   ```  
-  
-## **Install operadar in a virtual environment**
-Is is recommanded to create a virtual environment, outside of the operadar/ directory.
-
-Choose one of the following methods to install operadar in a virtual environment. Both methods create a virtual environment named `operadar_env` and install the software in editable mode.
+* `venv` + `pip`
+* `conda` / `mamba` (recommended on HPC systems)
 
 ---
 
-### **Option A: venv + pip (No conda)**
+## Prerequisites
 
-This option uses Python's built-in `venv` module and `pip` for installation. Works at CNRM for team servers (sxprecip)
+* **Python 3.11 or newer**
+* `git`
+* One of:
+
+  * Python `venv`
+  * `conda` or `mamba`
+
+> ⚠️ On many Linux systems (Debian/Ubuntu, HPC), Python is *externally managed*.
+> Installing packages without a virtual environment will fail.
+
+---
+
+## Clone the Repository
 
 ```bash
-# 1. Create and activate a virtual environment named operadar_env
-mkdir venv
-cd venv
-python3.12 -m venv operadar_env
-source operadar_env/bin/activate
-
-# 2. Upgrade packaging tools and install dependencies from requirements.txt
+git clone https://github.com/UMR-CNRM/operadar.git
 cd operadar
+```
+
+---
+
+## Option A — Install with `venv` + `pip` (no conda)
+
+This method uses Python’s built-in virtual environment.
+The virtual environment is created **outside** the repository directory.
+
+```bash
+# Create a virtual environment outside the system Python
+python3 -m venv ../operadar_env
+
+# Activate it
+source ../operadar_env/bin/activate
+
+# Sanity check (should point to operadar_env)
+which python
+which pip
+
+# Upgrade packaging tools
 pip install --upgrade pip setuptools wheel
+
+# Install dependencies
 pip install -r requirements.txt
 
-# 3. Install OPERADAR in editable mode
+# Install OPERADAR in editable mode
 pip install -e .
 
-# 4. Quick smoke test
+# Smoke test
 python -c "import operadar; print('operadar import OK')"
 
-# Deactivate when done
 deactivate
 ```
 
 ---
 
-### **Option B: conda / mamba (Recommended when available)**
+## Option B — Install with `conda` / `mamba` (recommended on HPC)
 
-This option uses `conda` or `mamba` to create a virtual environment and `pip` for installing Python dependencies. Works at CNRM for HPC (belenos).
+This is the **most robust option** on clusters and institutional systems.
 
 ```bash
-# Option 1: Create a minimal conda environment and use pip inside it
 conda create -n operadar_env python=3.11 -y
 conda activate operadar_env
 
-# Option 2: Create the environment from environment.yml (if available)
-# mamba env create -f environment.yml -n operadar_env
-# or
-# conda env create -f environment.yml -n operadar_env
-# conda activate operadar_env
-
-# Install Python dependencies and OPERADAR (use pip inside the conda env)
 pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 pip install -e .
 
-# Quick smoke test
 python -c "import operadar; print('operadar import OK')"
 
-# Deactivate when done
 conda deactivate
 ```
 
----
-
-4. **Install OPERADAR in Editable Mode**  
-   Run the following command to install the package:  
-   ```bash
-   pip install -e .
-   ```  
-   After installation, an `operadar.egg-info` directory should appear at the root of the project.
-
-5. **Verify Installation**  
-   Run a quick test to ensure OPERADAR is installed correctly:  
-   ```bash
-   python -c "import operadar; print('operadar import OK')"
-   ```
+> If some dependencies fail to install with `pip`, consider installing heavy
+> scientific packages (e.g. `netCDF4`, `cartopy`, `pyproj`) from `conda-forge`
+> before retrying.
 
 ---
 
-## **Running OPERADAR**
-After installation, you can run OPERADAR using a configuration from `configFiles/template.py`:
+## Running OPERADAR
+
+After installation, OPERADAR can be run using a configuration file:
+
 ```bash
-python -m operadar <input_filename_without_path> <config_name> [--append] [--verbose]
+python -m operadar <input_filename_without_path> <config_file> [--append] [--verbose]
+```
+
+Example:
+
+```bash
+python -m operadar input_data configFiles/template.py --verbose
 ```
 
 ---
 
-## **Troubleshooting**
-- If a package installation fails with `pip`, try using `conda` to install heavy dependencies (e.g., `netCDF4`).
-- For detailed troubleshooting, refer to `TROUBLESHOOTING.md` in the repository.
+## Troubleshooting
+
+### ❌ `externally-managed-environment` error
+
+If you see:
+
+```text
+error: externally-managed-environment
+```
+
+This means `pip` is trying to install packages into a **system-managed Python**.
+
+✔️ Solution:
+
+* Make sure a **virtual environment is activated**, or
+* Use **conda/mamba**
+
+❌ Do **not** install system-wide packages on shared machines.
 
 ---
 
-This merged guide provides both quick copy-paste instructions and detailed steps for installing OPERADAR, ensuring flexibility for different user needs.
+## Notes for HPC / Institutional Systems
+
+* Always use a **virtual environment or conda environment**
+* Avoid system Python installations
+* Follow your local documentation to load Python modules if required
+
+---
+
+## Development Installation
+
+Editable mode (`pip install -e .`) is already used in the steps above and is suitable
+for development and testing.
+
+After installation, an `operadar.egg-info` directory should appear in the repository root.
+
+---
+
+## License & Contributions
+
+See the repository for license information and contribution guidelines.
+
+---
