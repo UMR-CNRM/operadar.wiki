@@ -24,7 +24,7 @@ This guide provides **copy-paste safe** installation instructions using either:
 
 ---
 
-## SSH Setup for GitHub (Minimal)
+## SSH Setup for GitHub
 
 1. **Check for existing SSH keys**:
 
@@ -32,7 +32,7 @@ This guide provides **copy-paste safe** installation instructions using either:
 ls -al ~/.ssh
 ```
 
-2. **Generate a new SSH key** (default filename `~/.ssh/id_rsa`):
+2. **Generate a new SSH key if you don't have one** (default filename `~/.ssh/id_rsa`):
 
 ```bash
 ssh-keygen
