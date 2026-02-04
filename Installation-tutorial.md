@@ -18,12 +18,16 @@ Also, deactivate any pre-installed `conda` environment:
 ```bash
 $ conda deactivate
 ```
+## **Clone the OPERADAR Repository**  
+   Clone the repository and navigate into it:  
+   ```bash
+   git clone https://github.com/UMR-CNRM/operadar.git
+   ```  
+  
+## **Install operadar in a virtual environment**
+Is is recommanded to create a virtual environment, outside of the operadar/ directory.
 
----
-
-## **Installation Options**
-
-Choose one of the following methods to install OPERADAR. Both methods create a virtual environment named `operadar_env` and install the software in editable mode.
+Choose one of the following methods to install operadar in a virtual environment. Both methods create a virtual environment named `operadar_env` and install the software in editable mode.
 
 ---
 
@@ -33,10 +37,13 @@ This option uses Python's built-in `venv` module and `pip` for installation. Wor
 
 ```bash
 # 1. Create and activate a virtual environment named operadar_env
-python3.11 -m venv operadar_env
-source operadar_env/bin/activate  # On Windows PowerShell: .\operadar_env\Scripts\Activate.ps1
+mkdir venv
+cd venv
+python3.12 -m venv operadar_env
+source operadar_env/bin/activate
 
 # 2. Upgrade packaging tools and install dependencies from requirements.txt
+cd operadar
 pip install --upgrade pip setuptools wheel
 pip install -r requirements.txt
 
@@ -80,55 +87,6 @@ conda deactivate
 ```
 
 ---
-
-## **Detailed Installation Steps**
-
-For users who prefer a more detailed approach, here are the expanded steps:
-
-1. **Create a Virtual Environment**  
-   Choose one of the following methods:  
-   - Using `conda`:  
-     ```bash
-     conda create -n operadar_env python=3.11
-     conda activate operadar_env
-     ```  
-   - Using `venv`:  
-     ```bash
-     python3.11 -m venv ~/operadar_env
-     source ~/operadar_env/bin/activate
-     ```
-
-2. **Install Dependencies**  
-   Install required Python packages using `pip` or `conda`:  
-   ```bash
-   pip install --upgrade pip setuptools wheel
-   pip install -r requirements.txt
-   ```  
-   Alternatively, install key dependencies manually:  
-   ```bash
-   pip install pandas xarray netCDF4 numpy h5py epygram
-   ```  
-   **Note:** `matplotlib` and `cartopy` may cause incompatibilities with `numpy`. To resolve, either remove the `plot_tools` directory from OPERADAR or update `numpy` to the latest version.
-
-3. **Clone the OPERADAR Repository**  
-   Clone the repository and navigate into it:  
-   ```bash
-   git clone https://github.com/UMR-CNRM/operadar.git
-   cd operadar
-   ```  
-   The directory structure should look like this:  
-   ```
-   .
-   ├── configFiles
-   ├── exec_operadar.sh
-   ├── generate_tables.sh
-   ├── operadar
-   ├── plot_tools
-   ├── tables_generator
-   ├── README.md
-   ├── requirements.txt
-   └── setup.py
-   ```
 
 4. **Install OPERADAR in Editable Mode**  
    Run the following command to install the package:  
