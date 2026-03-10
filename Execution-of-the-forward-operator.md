@@ -20,9 +20,9 @@ OPERADAR comes with a command line interface. This method is suitable for one fi
 ```
 >>> $ python3 -m operadar --help
 
-usage: __main__.py [-h] [--append] [--verbose] filename config
+usage: python3 -m operadar [-h] [--append] [--verbose] filename config
 
-OPERADAR. This software is developped at the CNRM, France. 
+OPERADAR
 
 positional arguments:
   filename    Only the name of the input file, not the entire path. Please use the config file to provide the path to access the file.
