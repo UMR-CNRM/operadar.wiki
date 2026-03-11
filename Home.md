@@ -32,18 +32,23 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
   * Lustre (Météo-France internal server) at `/cnrm/precip/users/augros/TmatCoefInt_SCXKaW`
 * or by contacting clotilde.augros@meteo.fr
 
-### Available radar bands
-Please note that the `K` band currently corresponds to Ka band. :satellite: 
-| Name | Wavelength |
-|:----:|:----------:|
-|`W`| 3.15 mm |
-|`K`| 8.40 mm |
-|`X`| 31.9 mm |
-|`C`| 53.2 mm |
-|`S`| 106.2 mm |
+### How to get the tables
+* you can generate the tables using the operadar/generate_tables.sh
+* at Météo-France you can access the default tables on HPC or Lustre (contact clotilde.augros@meteo.fr)
 
-### Available hydrometeor types
-Based on the most commonly available hydrometeor classes. :snowflake:
+### Available radar bands :satellite: 
+| Name | Wavelength | Frequency |
+|:----:|:----------:|:---------:|
+|`W`| 3.16 mm | 95 GHz | 
+|`Ka`| 8.40 mm | 35,75 GHz |
+|`K`| 15 mm | 20 GHz |
+|`X`| 31.9 mm | 9,4 GHz | 
+|`C`| 53.2 mm | 5,638 GHz |
+|`S`| 106.2 mm | 2,824 GHz |
+|`L`| 190.4 mm | 1.57542 GHz |
+
+### Available hydrometeor types :snowflake:
+Based on the most commonly available hydrometeor classes. 
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
 |`cc`| cloud water |
