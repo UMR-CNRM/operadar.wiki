@@ -1,50 +1,30 @@
 # OPERADAR — Installation Guide
 
-OPERADAR needs to be installed using a Python virtual environment.
-
-This guide provides **copy-paste safe** installation instructions using either:
-
-* `venv` + `pip`
-* `conda` > (recommended on HPC systems)
-
----
+OPERADAR needs to be installed using a Python virtual environment. 
+This guide provides **copy-paste safe** installation instructions using either `venv` or `conda` (recommended on HPC systems)
 
 ## Prerequisites
 
 * **Python 3.11 or newer**
 * `git`
-* One of:
-
-  * Python `venv`
-  * `conda`
-
----
+* One of: Python `venv` or `conda`
 
 ## SSH Setup for GitHub
-
 1. **Check for existing SSH keys**:
-
-```bash
-ls -al ~/.ssh
-```
-
+ ```bash
+ ls -al ~/.ssh
+ ```
 2. **Generate a new SSH key if you don't have one** (default filename `~/.ssh/id_rsa`):
-
 ```bash
-ssh-keygen
+ ssh-keygen
 ```
-
 Press **Enter** to accept the default file location and optionally set a passphrase.
 
 3. **Copy the public key** to GitHub:
-
 ```bash
 cat ~/.ssh/id_rsa.pub
 ```
-
 Paste the output in **GitHub > Settings > SSH and GPG keys > New SSH key**.
-
----
 
 ## Clone the Repository (SSH)
 
