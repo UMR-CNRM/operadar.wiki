@@ -89,4 +89,4 @@ conda deactivate
 
 ## Running OPERADAR
 
-[Execution of operadar](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-the-forward-operator)
+[Execution of operadar](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-operadar)
