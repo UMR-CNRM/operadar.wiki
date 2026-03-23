@@ -27,10 +27,6 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 
 ### How to get the tables
 * you can generate the tables using the operadar/generate_tables.sh
-* at Météo-France you can get the tables on HPC or lustre (contact clotilde.augros@meteo.fr)
-
-### How to get the tables
-* you can generate the tables using the operadar/generate_tables.sh
 * at Météo-France you can access the default tables on HPC or Lustre (contact clotilde.augros@meteo.fr)
 
 ### Available radar bands :satellite: 
