@@ -1,3 +1,7 @@
+# Tmatrix lookup tables
+To run, operadar needs pre-computed tmatrix lookup tables.
+You can either create these tables yourself following the [lookup tables wiki](https://github.com/UMR-CNRM/operadar/wiki/Generation-of-the-lookup-tables) or request them to clotilde.augros@meteo.fr. The location of the tmatrix tables (directory) has to be written in the configuration file (see below).  
+
 # Configuration file
 The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
 
