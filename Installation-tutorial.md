@@ -6,8 +6,12 @@ This guide provides **copy-paste safe** installation instructions using either `
 ## Prerequisites
 
 * **Python 3.11** (Python > 3.11 is not compatible for attenuation computation due to pyMPM package)
+ ```bash
+pyenv install 3.11.9
+ ```
 * `git`
 * One of: Python `venv` or `conda`
+
 
 ## SSH Setup for GitHub
 1. **Check for existing SSH keys**:
@@ -44,7 +48,7 @@ The virtual environment is created **outside** the repository directory.
 
 ```bash
 # Create a virtual environment outside the system Python
-python3 -m venv ../operadar_env
+python3.11 -m venv ../operadar_env
 
 # Activate it
 source ../operadar_env/bin/activate
