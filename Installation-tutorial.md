@@ -6,6 +6,14 @@ This guide provides **copy-paste safe** installation instructions using either `
 ## Prerequisites
 
 * **Python 3.11** (Python > 3.11 is not compatible for attenuation computation due to pyMPM package)
+
+Check if python 3.11 available:
+```bash
+$ pyenv versions
+  system
+* 3.11.9 (set by /home/username/.python-version)
+ ```
+If not available :
  ```bash
 pyenv install 3.11.9
  ```
