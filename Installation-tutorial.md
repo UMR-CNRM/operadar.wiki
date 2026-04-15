@@ -5,7 +5,7 @@ This guide provides **copy-paste safe** installation instructions using either `
 
 ## Prerequisites
 
-* **Python 3.11** (newer is not compatible for attenuation due to pyMPM package)
+* **Python 3.11** (Python > 3.11 is not compatible for attenuation computation due to pyMPM package)
 * `git`
 * One of: Python `venv` or `conda`
 
