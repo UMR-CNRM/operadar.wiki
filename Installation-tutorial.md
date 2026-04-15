@@ -74,6 +74,12 @@ pip install setuptools==69.5.1
 # Install dependencies with fixed versions
 pip install -r requirements.txt
 
+# Correct pyMPM 
+in operadar_env/lib/python3.11/site-packages/pyMPM/__init__.py
+replace:
+
+`from MPM import *` by `from .MPM import *`
+
 # Install OPERADAR in editable mode
 pip install -e .
 
