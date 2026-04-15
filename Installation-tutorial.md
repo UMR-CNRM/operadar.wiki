@@ -5,7 +5,7 @@ This guide provides **copy-paste safe** installation instructions using either `
 
 ## Prerequisites
 
-* **Python 3.11 or newer**
+* **Python 3.11** (newer is not compatible for attenuation due to pyMPM package)
 * `git`
 * One of: Python `venv` or `conda`
 
