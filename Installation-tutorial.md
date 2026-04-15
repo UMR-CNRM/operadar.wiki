@@ -54,7 +54,10 @@ which python
 which pip
 
 # Upgrade packaging tools
-pip install --upgrade pip setuptools wheel
+pip install --upgrade pip wheel
+
+# Setuptools < 80 (needed for pyMPM package that includes a deprectaed module pkg_resources available until python3.11 only)
+pip install setuptools==69.5.1
 
 # Install dependencies with fixed versions
 pip install -r requirements.txt
