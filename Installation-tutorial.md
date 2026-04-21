@@ -1,113 +1,107 @@
 # OPERADAR — Installation Guide
 
-OPERADAR needs to be installed using a Python virtual environment. 
-This guide provides **copy-paste safe** installation instructions using either `venv` or `conda` (recommended on HPC systems)
+OPERADAR requires **Python 3.12** and must be installed in an isolated virtual environment.  
+This guide provides **copy-paste safe** instructions for both `venv` (standard Python) and `conda` (recommended for HPC systems).
 
 ## Prerequisites
 
-* **Python 3.11** (Python > 3.11 is not compatible for attenuation computation due to pyMPM package)
-
-Check if python 3.11 available:
-```bash
-$ pyenv versions
-  system
-* 3.11.9 (set by /home/username/.python-version)
- ```
-If not available :
- ```bash
-pyenv install 3.11.9
- ```
-* `git`
-* One of: Python `venv` or `conda`
-
-
-## SSH Setup for GitHub
-1. **Check for existing SSH keys**:
- ```bash
- ls -al ~/.ssh
- ```
-2. **Generate a new SSH key if you don't have one** (default filename `~/.ssh/id_rsa`):
-```bash
- ssh-keygen
-```
-Press **Enter** to accept the default file location and optionally set a passphrase.
-
-3. **Copy the public key** to GitHub:
-```bash
-cat ~/.ssh/id_rsa.pub
-```
-Paste the output in **GitHub > Settings > SSH and GPG keys > New SSH key**.
-
-## Clone the Repository (SSH)
-
-```bash
-git clone git@github.com:UMR-CNRM/operadar.git
-```
-```bash
-cd operadar
-```
+- **Python 3.12** (verify with `python3 --version`)
+- **Git**
+- Either `venv` (included with Python) or `conda`/`mamba`
 
 ---
 
-## Option A — Install with `venv` + `pip` (no conda)
-
-This method uses Python’s built-in virtual environment.
-The virtual environment is created **outside** the repository directory.
+## Option A — Using `venv` + `pip` (Standard Python)
 
 ```bash
-# Create a virtual environment outside the system Python
-python3.11 -m venv ../operadar_env
+# 1. Create a directory for virtual environments (safe to re-run)
+mkdir -p $HOME/virtual_envs
+cd $HOME/virtual_envs
 
-# Activate it
-source ../operadar_env/bin/activate
+# 2. Create the virtual environment
+python3 -m venv operadar_env
 
-# Sanity check (should point to operadar_env)
+# 3. Activate it
+source operadar_env/bin/activate
+
+# 4. Verify (should point to .../operadar_env/bin/python)
 which python
-which pip
 
-# Upgrade packaging tools
-pip install --upgrade pip wheel
+# 5. Upgrade packaging tools
+pip install --upgrade pip wheel setuptools
 
-# Setuptools < 80 (needed for pyMPM package that includes a deprectaed module pkg_resources available until python3.11 only)
-pip install setuptools==69.5.1
+# 6. Clone the repository
+cd $HOME
+git clone https://github.com/UMR-CNRM/operadar.git
+cd operadar
 
-# Install dependencies with fixed versions
+# 7. Install dependencies
 pip install -r requirements.txt
 
-# Correct pyMPM 
-in operadar_env/lib/python3.11/site-packages/pyMPM/__init__.py
-replace:
-
-`from MPM import *` by `from .MPM import *`
-
-# Install OPERADAR in editable mode
+# 8. Install OPERADAR in editable mode (changes to source are immediately active)
 pip install -e .
 
-# Smoke test
-python -c "import operadar; print('operadar import OK')"
+# 9. Verify installation
+python -c "import operadar; print('OPERADAR imported successfully')"
 
+# 10. Deactivate when finished
 deactivate
 ```
 
 ---
 
-## Option B — Install with `conda` (recommended on HPC)
+## Option B — Using `conda` (Recommended for HPC)
 
 ```bash
-conda create -n operadar_env python=3.11 -y
+# 1. Create the environment
+conda create -n operadar_env python=3.12 -y
+
+# 2. Activate it
 conda activate operadar_env
 
-pip install --upgrade pip setuptools wheel
+# 3. Upgrade packaging tools
+pip install --upgrade pip wheel setuptools
+
+# 4. Clone the repository
+cd $HOME
+git clone https://github.com/UMR-CNRM/operadar.git
+cd operadar
+
+# 5. Install dependencies
 pip install -r requirements.txt
+
+# 6. Install OPERADAR in editable mode
 pip install -e .
 
-python -c "import operadar; print('operadar import OK')"
+# 7. Verify installation
+python -c "import operadar; print('OPERADAR imported successfully')"
 
+# 8. Deactivate when finished
 conda deactivate
 ```
 
 ---
 
+## Quick Verification
+
+To verify your installation later:
+
+```bash
+# Activate environment (choose one)
+source $HOME/virtual_envs/operadar_env/bin/activate  # venv
+# OR
+conda activate operadar_env                          # conda
+
+# Test import
+python -c "import operadar; print(operadar.__file__)"
+```
+
+## Notes
+
+- **Editable install** (`-e .`): This installs OPERADAR in development mode, so changes to the source code take effect immediately without reinstallation.
+- **HPC systems**: Load your cluster's Python/Anaconda module before starting (e.g., `module load conda` or `module load anaconda3`).
+- **Requirements location**: `requirements.txt` is located in the root of the cloned repository.
+
 ## Running OPERADAR
 
-[Execution of operadar](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-operadar)
+See the [Execution Guide](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-operadar) for usage instructions.
