@@ -15,6 +15,8 @@ The user must set up, beforehand, a configuration file based on the template pro
 | `save_netcdf_single_hydrometeor` |if `True`, compute the dual-pol variables for each hydrometeor class and save the resultant netcdf (1 file/hydrometeor class)|
 | `dpol2add` |Provide a list of at least one element in `['Zh','Zdr','Kdp','Rhohv', 'Ah', 'Av']` |
 |`scattering_method`|Functionality to come. Currently using the T-matrix method for all. |
+|`compute_attenuation`| if `True`, operadar computes an additional variable `'Zh_att'` (Attenuated reflectivity dBZ). Needs `'Ah'` included in `dpol2add` |
+|`radar_altitude`| Radar altitude in meters (0 for ground based radar or can be the aircraft altitude for an onboard radar) |
 | `radar_band` | Radar band name (see [Available radar bands](https://github.com/UMR-CNRM/operadar/wiki#available-radar-bands)) |
 |`distmax_rad` | Used to compute pseudo-observations of radar data only. Since radar geometry computation is not implemented, this parameter has no effect.|
 |`radarloc`| Radar location :<ul><li>'center' will place the radar at the center of the domain</li><li>`[lat_radar,lon_radar]` will place the radar at the given coordinates</li><li>`None` will not simulate the radar beam geometry |
