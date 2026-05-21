@@ -6,8 +6,13 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
 ## Prerequisites
 
 - **Python 3.12** (verify with `python3 --version`)
-- **Git**
 - Either `venv` (included with Python) or `conda`/`mamba`
+- **Git**
+- For HPC at Météo France (belenos), add in the `.gitconfig` file :
+```bash
+[http]
+        sslVerify = false
+```
 
 ---
 
@@ -46,22 +51,17 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
    cd operadar
    ```
 
-7. **Install the dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-8. **Install OPERADAR in editable mode** (changes to source code are immediately active):
+7. **Install OPERADAR in editable mode** (changes to source code are immediately active):
    ```bash
    pip install -e .
    ```
 
-9. **Verify the installation**:
+8. **Verify the installation**:
    ```bash
    python -c "import operadar; print('OPERADAR imported successfully')"
    ```
 
-10. **Deactivate when finished** (optional):
+9. **Deactivate when finished** (optional):
     ```bash
     deactivate
     ```
@@ -69,6 +69,11 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
 ---
 
 ## Option B — Using `conda` (Recommended for HPC)
+
+0. **Load python3.12**:
+   ```bash
+   module load python/3.12.12
+   ```
 
 1. **Create the environment**:
    ```bash
@@ -82,7 +87,7 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
 
 3. **Upgrade packaging tools**:
    ```bash
-   pip install --upgrade pip wheel setuptools
+   pip install --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --upgrade pip wheel setuptools
    ```
 
 4. **Clone the repository**:
@@ -92,22 +97,17 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
    cd operadar
    ```
 
-5. **Install the dependencies**:
+5. **Install OPERADAR in editable mode with fixed packages for belenos**:
    ```bash
-   pip install -r requirements.txt
+   pip install --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org -e ".[belenos]"
    ```
 
-6. **Install OPERADAR in editable mode**:
-   ```bash
-   pip install -e .
-   ```
-
-7. **Verify the installation**:
+6. **Verify the installation**:
    ```bash
    python -c "import operadar; print('OPERADAR imported successfully')"
    ```
 
-8. **Deactivate when finished** (optional):
+7. **Deactivate when finished** (optional):
    ```bash
    conda deactivate
    ```
@@ -119,10 +119,12 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
 To verify your installation in a new terminal later:
 
 1. **Activate your environment** (choose the one you used):
+
    *If you used `venv`:*
    ```bash
    source $HOME/virtual_envs/operadar_env/bin/activate
    ```
+
    *If you used `conda`:*
    ```bash
    conda activate operadar_env
@@ -138,8 +140,7 @@ To verify your installation in a new terminal later:
 ## Notes
 
 - **Editable install** (`-e .`): This installs OPERADAR in development mode, so changes to the source code take effect immediately without needing to reinstall.
-- **HPC systems**: Remember to load your cluster's Python/Anaconda module before starting (e.g., `module load conda` or `module load anaconda3`).
-- **Requirements location**: The `requirements.txt` file is located in the root folder of the cloned repository.
+
 
 ## Running OPERADAR
 
