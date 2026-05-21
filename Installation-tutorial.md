@@ -75,39 +75,46 @@ This guide provides **copy-paste safe**, step-by-step instructions for both `ven
    module load python/3.12.12
    ```
 
-1. **Create the environment**:
+1. **Create a directory for virtual environments** (safe to re-run):
+   ```bash
+   mkdir -p $HOME/virtual_envs
+   cd $HOME/virtual_envs
+   ```
+
+2. **Create the environment**:
+
    ```bash
    conda create -n operadar_env python=3.12 -y
    ```
 
-2. **Activate the environment**:
+3. **Activate the environment**:
    ```bash
    conda activate operadar_env
    ```
 
-3. **Upgrade packaging tools**:
+4. **Upgrade packaging tools**:
    ```bash
    pip install --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org --upgrade pip wheel setuptools
    ```
 
-4. **Clone the repository**:
+5. **Clone the repository**:
    ```bash
    cd $HOME
    git clone https://github.com/UMR-CNRM/operadar.git
    cd operadar
    ```
 
-5. **Install OPERADAR in editable mode with fixed packages for belenos**:
+6. **Install OPERADAR in editable mode with fixed packages for belenos**:
    ```bash
    pip install --trusted-host pypi.org --trusted-host pypi.python.org --trusted-host files.pythonhosted.org -e ".[belenos]"
    ```
 
-6. **Verify the installation**:
+7. **Verify the installation**:
    ```bash
    python -c "import operadar; print('OPERADAR imported successfully')"
    ```
 
-7. **Deactivate when finished** (optional):
+8. **Deactivate when finished** (optional):
    ```bash
    conda deactivate
    ```
