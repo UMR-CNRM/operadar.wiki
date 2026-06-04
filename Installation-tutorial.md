@@ -52,14 +52,9 @@ This guide provides **copy-paste safe**, step-by-step instructions
    cd operadar
    ```
 
-7. a) **Install OPERADAR in editable mode** (changes to source code are immediately active):
+7. **Install OPERADAR in editable mode** (changes to source code are immediately active):
    ```bash
-   pip install -e .
-   ```
-
-   b) **Install OPERADAR for belenos**
-   ```bash
-   pip install --prefer-binary -e ".[belenos]"
+   pip install --prefer-binary -e .
    ```
 
 8. **Verify the installation**:
