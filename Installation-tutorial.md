@@ -17,7 +17,6 @@ This guide provides **copy-paste safe**, step-by-step instructions
 0. **For belenos only**
    ```bash
    module load python/3.12.12
-   condam
    ```
 
 1. **Create a directory for virtual environments** (safe to re-run):
