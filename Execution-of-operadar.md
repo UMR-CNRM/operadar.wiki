@@ -104,7 +104,7 @@ This software has been designed so the user can loop on multiple files and event
 | Parameter      | Status | Description |
 | -----------    | ----------- | ----------- |
 | `filename`     | <span style='color:red'>mandatory</span>  | Only the name of the file. |
-| `modelname`    |<span style='color:green'>optional</span>| Can be either `'Arome'` or `'MesoNH'`. |
+| `modelname`    |<span style='color:green'>optional</span>| Can be either `'Arome'`, `'MesoNH'` or `'WRF'`. |
 | `read_tables` |<span style='color:green'>optional</span>| Option to save computing time within a loop. Needs to always be `True` for the first iteration. Defaults to `True`. |
 | `in_dir_path`  |<span style='color:green'>optional</span>| Path where the input files are stored. |
 | `out_dir_path` |<span style='color:green'>optional</span>| Path to store the output files. |
