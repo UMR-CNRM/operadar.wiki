@@ -59,7 +59,8 @@ If you use `operadar` in a published work, please cite the following papers:
 
 * Augros, C., Caumont, O., Ducrocq, V., Gaussiat, N., & Tabary, P. (2016). Comparisons between S, C, and X band polarimetric radar observations and convective-scale simulations of HyMeX first special observing period. Quarterly Journal of the Royal Meteorological Society, 142, Issue S1, 347–362. [https://doi.org/10.1002/qj.2572](https://doi.org/10.1002/qj.2572)
 
-* David, C., Augros, C., Vié, B., Bouttier, F., & Le Bastard, T. (2025). Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA 2-Moment Microphysics in AROME. EGUsphere, 1–46. [https://doi.org/10.5194/egusphere-2025-685](https://doi.org/10.5194/egusphere-2025-685)
+* David, Cloé, et al. “Improved Simulation of Thunderstorm Characteristics and Polarimetric Signatures with LIMA Two-Moment Microphysics in AROME.” Atmospheric Measurement Techniques, vol. 18, no. 15, Aug. 2025, pp. 3715–45. Copernicus Online Journals, https://doi.org/10.5194/amt-18-3715-2025.
+
 
 You should also cite the Fortran 77 T-matrix code that is employed to generate the scattering coefficients with the T-matrix method:
 
