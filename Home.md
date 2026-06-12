@@ -70,6 +70,12 @@ You should also cite the Fortran 77 T-matrix code that is employed to generate t
 
 
 # Major updates
+
+## April 2026
+first release v1.0.0
+include attenuation (gaz + hydrometeors) integration along the beam (for vertical pointing radar)
+improve code robustness (addition of test functions, improvement of the hypercube interpolation function for LUT) 
+
 ## June 2025
 OPERADAR software now includes an executable to generate the lookup tables. The scattering coefficients stored in the tables are computed both in the Rayleigh approximation and using the T-matrix method (see [Mishchenko and Travis 1994](https://www.sciencedirect.com/science/article/pii/0030401894907315?via%3Dihub)).
 
