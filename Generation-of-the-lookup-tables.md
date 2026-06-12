@@ -61,7 +61,7 @@ nohup ./generate_tables.sh --default --band C > resuCband 2>&1 &
 ```
 Tables will be stored under `tables_generator/tables/default/` and named after the hydrometeor type, the frequency band, and the microphysics scheme used for the interpolation over the diameters. For example, `TmatCoefInt_ICE3_Crr` will be the table of scattering coefficients in rain, simulated by a C band radar and with the ICE3 PSD.
 
-:pencil2: NOTE : The default configuration for C band is based on [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
+:pencil2: NOTE : The default configuration for C band contains the options selected in [David et al., 2025](https://doi.org/10.5194/egusphere-2025-685).
 
 ## b. Customized configuration
 To increase the program's flexibility, you are allowed to modify, for each hydrometeor class and frequency band combination, the parameters used to compute the tables. These files are stored in the `tables_generator/param/` folder, and named as follows : `TmatParam_{band}{hydrometeor}`. **Please do not modify** the `TmatParam_*_default` files.  
