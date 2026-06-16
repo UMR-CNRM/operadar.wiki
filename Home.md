@@ -34,8 +34,8 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |:----:|:----------:|:---------:|
 |`W`| 3.16 mm | 95 GHz | 
 |`Ka`| 8.40 mm | 35,75 GHz |
-|`K`| 15 mm | 20 GHz |
-|`Ku`| 20 mm | 15 GHz |
+|`K`| 15.0 mm | 20 GHz |
+|`Ku`| 20.0 mm | 15 GHz |
 |`X`| 31.9 mm | 9,4 GHz | 
 |`C`| 53.2 mm | 5,638 GHz |
 |`S`| 106.2 mm | 2,824 GHz |
