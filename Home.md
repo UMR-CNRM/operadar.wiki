@@ -45,7 +45,8 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 Based on the most commonly available hydrometeor classes. 
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
-|`cc`| cloud water |
+|`cl`| cloud water over land |
+|`cs`| cloud water over sea |
 |`rr`| rain |
 |`gg`| graupel |
 |`hh`| hail |
