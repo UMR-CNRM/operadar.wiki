@@ -6,16 +6,12 @@ You can either create these tables yourself following the [lookup tables wiki](h
 The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
 
 # Activate your environment
-It is advised to use a virtual environment. See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run one of the following command :
+See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run :
 ```
-$ condam
-$ conda activate myenv         <--- virtual env created with anaconda
 $ source myvenv/bin/activate   <--- virtual env created with pyenv
 ```
 If you forgot the name of your environment, you can list the available environments with :
 ```
-condam
-conda env list                        <--- for conda
 find $HOME -name "*activate" -type f  <--- for pyenv
 ```
 
