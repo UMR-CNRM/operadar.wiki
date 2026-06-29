@@ -42,7 +42,6 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 |`L`| 190.4 mm | 1.57542 GHz |
 
 ### Available hydrometeor types :snowflake:
-Based on the most commonly available hydrometeor classes. 
 | Shortcut | Corresponding type |
 |:--------:|:------------------:|
 |`cl`| cloud water over land |
