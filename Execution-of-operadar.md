@@ -8,11 +8,11 @@ The user must set up, beforehand, a configuration file based on the template pro
 # Activate your environment
 See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run :
 ```
-$ source myvenv/bin/activate   <--- virtual env created with pyenv
+$ source myvenv/bin/activate
 ```
 If you forgot the name of your environment, you can list the available environments with :
 ```
-find $HOME -name "*activate" -type f  <--- for pyenv
+find $HOME -name "*activate" -type f
 ```
 
 # Quick execution
