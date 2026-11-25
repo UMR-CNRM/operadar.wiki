@@ -3,12 +3,22 @@ To run, operadar needs pre-computed tmatrix lookup tables.
 You can either create these tables yourself following the [lookup tables wiki](https://github.com/UMR-CNRM/operadar/wiki/Generation-of-the-lookup-tables) or request them to clotilde.augros@meteo.fr. The location of the tmatrix tables (directory) has to be written in the configuration file (see below).  
 
 # Configuration file
-The user must set up, beforehand, a configuration file based on the template provided `./configFile/template.py`. Please, do not modify the template directly. Instead, make a copy of the file and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
+The user must set up, beforehand, a configuration file based on the template provided `./configFiles/template.py`. Please, do not modify the template directly. Instead, make a copy of the file in `./configFiles/` and name it differently. The configuration file options are explained [here](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration).
+
+Ready-to-use examples are provided in `./configFiles/`:
+
+| File | Model | Radar |
+|---|---|---|
+| `test_AROME_Cband.py` | AROME `.fa`, subdomain over the south-east of France | C band, horizontal beam at each grid point (`cnst_angle = 0`) |
+| `test_AROME_Wband_vertical.py` | AROME `.fa`, same subdomain | W band, radar at the ground looking up (`cnst_angle = 90`), with attenuation (`Zh_att`) |
+| `test_MesoNH_Cband.py` | MesoNH `.nc`, subdomain around a cyclone near La Réunion | C band, horizontal beam at each grid point |
+
+The paths in the configuration files (`./modelFiles/...`, `./operadarFiles/...`, `./tables_generator/tables/...`) are relative to the directory where operadar is launched: **run operadar from the root of the repository** (`cd $HOME/operadar`).
 
 # Activate your environment
 See the [Installation tutorial](https://github.com/UMR-CNRM/operadar/wiki/Installation-tutorial) section. If not already activated, run :
 ```
-$ source myvenv/bin/activate
+$ source $HOME/virtual_envs/operadar_env/bin/activate
 ```
 If you forgot the name of your environment, you can list the available environments with :
 ```
@@ -16,22 +26,31 @@ find $HOME -name "*activate" -type f
 ```
 
 # Quick execution
+For example, from the root of the repository:
+```
+$ cd $HOME/operadar
+$ python -m operadar "historic.arome.franmg-01km30+0018:00.fa" test_AROME_Cband
+```
+
 OPERADAR comes with a command line interface. This method is suitable for one file at a time and runs in a terminal. To show the help :
 ```
->>> $ python3 -m operadar --help
+>>> $ python -m operadar --help
 
 usage: python3 -m operadar [-h] [--append] [--verbose] filename config
 
-OPERADAR
-
 positional arguments:
-  filename    Only the name of the input file, not the entire path. Please use the config file to provide the path to access the file.
-  config      Name of the configuration file. Before running the code, you need to create a configuration file in ./configFiles/ based on the template provided.
+  filename    Only the name of the input file, not the entire path. Use the
+              config file to provide the path to access the file.
+  config      Name of the configuration file. Before running the code, you
+              need to create a configuration file in ./configFiles/ based on
+              the template provided.
 
 options:
   -h, --help  show this help message and exit
-  --append    Append the computed dual-polarimetric fields into the input file (default value: False).
-  --verbose   If argument provided, show more details if activated (default value: False).
+  --append    Append the computed dual-polarimetric fields into the input file
+              (default value: False)
+  --verbose   If argument provided, show more details if activated (default
+              value: False)
 ```
 
 A bash script can also be used for the execution:
@@ -52,139 +71,84 @@ Usage: ./exec_operadar.sh -f FILENAME -c CONFIG [--verbose]
 
 
 # Call `operadar()`
-`operadar()` can be called inside any python program. This method is best adapted to users who want to work with multiple files or with varying parameters/configuration across file(s). Here is a way of doing so.
+`operadar()` can be called inside any python program (run from the root of the repository). This is best adapted
+to working with multiple files, or with varying parameters across files. A complete example is
+`operadar_multi.py`.
 
-1) In a novel python script, import `operadar` function :
-   ```python
-   from operadar.forward_operator import operadar
-   ```
+```python
+import datetime as dt
+import pandas as pd
+from operadar.forward_operator import operadar
+from operadar.load_config_file import load_configuration_file
 
-2) You will need to load the configuration file before calling operadar so the module can access or update the settings. 
-   ```python
-   from operadar.load_config_file import load_configuration_file
-   ```
+config = load_configuration_file('test_AROME_Cband')     # a file of ./configFiles/, with or without .py
+read_tables, tables = True, {}
+time, end = pd.Timestamp('2025-08-31 18:00'), pd.Timestamp('2025-08-31 19:00')
+while time <= end:
+    fname = f"historic.arome.franmg-01km30+00{time.strftime('%H:%M')}.fa"
+    # the tables are read at the first call only, then passed from one call to the next
+    read_tables, tables = operadar(filename=fname,
+                                   configuration=config,
+                                   read_tables=read_tables,
+                                   tables_content=tables,
+                                   )
+    time += dt.timedelta(minutes=5)
+```
 
-3) Let's pretend you are working with two different study cases, that requires to read two different config files, and two different microphysics. Then : 
-   ```python
-   cases = [('conv','2022-06-20 03:00','2022-06-20 11:00'),
-            ('strat','2024-11-19 06:00','2024-11-19 22:00'),
-           ]
-   microphysics_schemes = ['ICE3','LIMA']
-   
-   for case_type,begin,end in cases :
-   for micro in microphysics_schemes :
-       # Read tables and loop over the datetime (again) when changing microphysics and case stuy     
-       read_tables = True 
-       dict_tables = {}
-       ech = pd.to_datetime(begin, format="%Y-%m-%d %H:%M")
-       end = pd.to_datetime(end, format="%Y-%m-%d %H:%M")
-       # Reload the corresponding configuration in the python environment
-       config = load_configuration_file(f'conf_{micro}_{case_type}.py')
-       # Execute operadar for each arome file
-       while ech <= end :
-           time = ech.strftime('%H:%M')
-           print('\n','------------------------------------------',case_type,micro,time,'------------------------------------------')
-           fname = f'historic.arome.franmg-01km30+00{time}.fa'
-           read_tables, dict_tables = operadar(filename=fname,
-                                               configuration=config,
-                                               read_tables=read_tables,
-                                               tables_content = dict_tables,
-                                               get_more_details=False,
-                                              )
-           ech += dt.timedelta(minutes=5)
-      ```
-    Please note that **you can override all arguments** of the configuration file if they are provided as input arguments of `operadar`.
+**Every option of the configuration file can be overridden** by the argument of the same name when calling
+`operadar()` (e.g. `radar_band='X'`, `out_dir_path='./operadarFiles/X/'`); the arguments left to `None` keep the
+value of the configuration file.
+
 # `operadar()` arguments
-This software has been designed so the user can loop on multiple files and eventually with varying configurations over files that share common config parameters. Thus, all the configuration parameters can be overwritten when calling `operadar()`. When arguments are optional, the default value is always red in the last copied configuration file :
 
-| Parameter      | Status | Description |
-| -----------    | ----------- | ----------- |
-| `filename`     | <span style='color:red'>mandatory</span>  | Only the name of the file. |
-| `modelname`    |<span style='color:green'>optional</span>| Can be either `'Arome'`, `'MesoNH'` or `'WRF'`. |
-| `read_tables` |<span style='color:green'>optional</span>| Option to save computing time within a loop. Needs to always be `True` for the first iteration. Defaults to `True`. |
-| `in_dir_path`  |<span style='color:green'>optional</span>| Path where the input files are stored. |
-| `out_dir_path` |<span style='color:green'>optional</span>| Path to store the output files. |
-| `tables_path` |<span style='color:green'>optional</span>| Path where the Tmatrix lookup tables are stored. |
-| `microphysics_scheme` |<span style='color:green'>optional</span>| Can be `ICE3`, `ICE4` or `LIMA` + a name extension (e.g. `LIMA_noHail` or `ICE3_CIBU_moins`), which is optional. Please note that only the three first characters are used to select the right scheme in the lookup tables. Then, the microphysics and correct computations are handles with the `hydrometeorMoments` argument. |
-| `hydrometeorMoments` |<span style='color:green'>optional</span>| Dictionary of form `{'hydrometeor_key' : number of moment}` corresponding to the microphysics scheme. |
-| `radar_band`   |<span style='color:green'>optional</span>| Available bands : `'C'`, `'X'`, `'S'`, `'W'`, `'L'`, `'Ka'`, or `'K'` |
-| `radarloc`     |<span style='color:green'>optional</span>| Location of the radar to emulate radar geometry. Either `'center'` (i.e. center of the grid) or a `[lat_radar,lon_radar]` coordinate. |
-| `distmax_rad`  |<span style='color:green'>optional</span>| Maximum radar radius to compute pseudo-observations. |
-|`tables_content`|<span style='color:green'>optional</span>| Dictionary containing the lookup tables parameters. Used to pass the dictionary throughout loop iterations. Please, also read the [To go further](#2gofurther) section. |
-| `mixed_phase_parametrization` |<span style='color:green'>optional</span>| Can be either :<ul><li>`'T_pos'` : the species content is transferred to the melting species only at positive temperatures.</li><li>`'Fw_pos'` : the rain and graupel content are emptied and transferred into the wet graupel content within the melting layer.</li></ul><ul><li>`'Fw_posg'` : only the graupel content is emptied and transferred to the wet graupel content within the melting layer.</li></ul>  |
-|`subDomain` |<span style='color:green'>optional</span>|This argument can be used to reduce the size of the output file, so you can chunk the output into smaller domain and thus lower the size of the outputs. Or, you want to work on different areas over the same file. Should be defined like `[lon_min,lon_max,lat_min,lat_max]` or set to `None` to work on all grid points.|
-|`get_more_details`|<span style='color:green'>optional</span>| Boolean to print more details and computation steps. |
+| Argument | Status | Description |
+| -------- | ------ | ----------- |
+| `filename` | <span style='color:red'>mandatory</span> | Only the name of the file (the folder is `in_dir_path`). |
+| `configuration` | <span style='color:red'>mandatory</span> | Configuration loaded with `load_configuration_file('name')`. |
+| `read_tables` | <span style='color:green'>optional</span> | Read the lookup tables (`True` at the first call). `operadar()` returns `(read_tables, tables_content)` to pass to the next call. Defaults to `True`. |
+| `tables_content` | <span style='color:green'>optional</span> | Content of the lookup tables returned by the previous call (see [To go further](#2gofurther)). |
+| `in_dir_path` | <span style='color:green'>optional</span> | Folder of the input files (config: `input_filePath`). |
+| `out_dir_path` | <span style='color:green'>optional</span> | Folder of the output files (config: `output_filePath`). |
+| `tables_path` | <span style='color:green'>optional</span> | Folder of the lookup tables (config: `path_tables`). |
+| `modelname` | <span style='color:green'>optional</span> | `'Arome'` or `'MesoNH'` (config: `model`). |
+| `real_case` | <span style='color:green'>optional</span> | `True` or `False` (MesoNH idealized cases). |
+| `microphysics_scheme` | <span style='color:green'>optional</span> | `'ICE3'`, `'ICJW'`, `'LIMA'` or `'LIMC'` + an optional name extension (e.g. `'LIMA_noHail'`); only the four first characters select the tables. |
+| `hydrometeorMoments` | <span style='color:green'>optional</span> | Dictionary `{'hydrometeor': number of moments}` (config: `hydrometeors_moments`). |
+| `cloud_water_over` | <span style='color:green'>optional</span> | `'land'` or `'sea'`: cloud water tables `cl` or `cs`. |
+| `subDomain` | <span style='color:green'>optional</span> | `[lon_min,lon_max,lat_min,lat_max]` (real case), `[i_min,i_max,j_min,j_max]` (idealized case) or `None` (all the points). |
+| `mixed_phase_parametrization` | <span style='color:green'>optional</span> | `'T_pos'`, `'Fw_pos'` or `'Fw_posg'` (see [Simulation configuration](https://github.com/UMR-CNRM/operadar/wiki/Simulation-configuration)). |
+| `save_netcdf_single_hydrometeor` | <span style='color:green'>optional</span> | Also save one file per hydrometeor type. |
+| `dpol2add` | <span style='color:green'>optional</span> | List of variables among `['Zh','Zdr','Kdp','Rhohv','Ah','Av']`. |
+| `scattering_method` | <span style='color:green'>optional</span> | `'Tmatrix'` (only method currently used). |
+| `compute_attenuation` | <span style='color:green'>optional</span> | Compute `Zh_att`, attenuated reflectivity of a vertically pointing radar (needs `'Ah'` in `dpol2add`). |
+| `radar_altitude` | <span style='color:green'>optional</span> | Altitude of the vertically pointing radar (m): 0 at the ground, or the aircraft altitude. |
+| `radar_band` | <span style='color:green'>optional</span> | `'L'`, `'S'`, `'C'`, `'X'`, `'Ku'`, `'K'`, `'Ka'` or `'W'`. |
+| `radarloc` | <span style='color:green'>optional</span> | Radar location for the beam geometry (MesoNH only): `'center'`, `[lat_radar,lon_radar]` or `None`. |
+| `distmax_rad` | <span style='color:green'>optional</span> | Maximum range (m) when `radarloc` is set. |
+| `cnst_angle` | <span style='color:green'>optional</span> | Elevation (°) when `radarloc=None`: 0 for a horizontal beam, 90 for a vertically pointing radar at each grid point. |
+| `get_more_details` | <span style='color:green'>optional</span> | Print more details. Defaults to `False`. |
+| `append_in_file` | <span style='color:green'>optional</span> | Write the fields into the input AROME `.fa` file instead of a netCDF file. Defaults to `False`. |
 
-
+The sensitivity options (`sensitivity_threshold`, `Zmin_1km`) are only set in the configuration file.
 
 # <a name="2gofurther"></a>To go further
-- `radar_band` and `read_tables` : the Tmatrix lookup tables are red once, for the radar band set in the config file, at the beginning of the code. To save computation time, it is not necessary to read the tables as long as the radar band remains the same, and thus, `read_tables` is automatically set to `False` after the first iteration that produces an output file. If you want to change the radar band over the iterations, you must also set `read_tables=True`. Based on the tutorial :
+- `radar_band` and `read_tables`: the lookup tables are read for one radar band. As long as the band stays the
+  same, pass `read_tables` and `tables_content` returned by the previous call. To change the band, set
+  `read_tables=True` again:
    ```python
-      import itertools
-
-      fname_list = ['historic.arome.franmg-01km30+0006:00.fa',
-                    'historic.arome.franmg-01km30+0006:05.fa',
-                   ]
-      radar_band = ['C','S','X']
-      read_tables = [True]
-
-      # Creating the unique combinations
-      combinations = list(itertools.product(fname_list,radar_band,read_tables))
+   import itertools
+   fname_list = ['historic.arome.franmg-01km30+0006:00.fa', 'historic.arome.franmg-01km30+0006:05.fa']
+   for band in ['C', 'S', 'X']:
+       read_tables, tables = True, {}
+       for fname in fname_list:
+           read_tables, tables = operadar(filename=fname, configuration=config, radar_band=band,
+                                          read_tables=read_tables, tables_content=tables,
+                                          out_dir_path=f'./operadarFiles/{band}band/')
    ```
-   will produce
-   ```
-   >>> $ python3 operadar_multi.py
-   historic.arome.franmg-01km30+0006:00.fa C True
-   historic.arome.franmg-01km30+0006:00.fa S True
-   historic.arome.franmg-01km30+0006:00.fa X True
-   historic.arome.franmg-01km30+0006:05.fa C True
-   historic.arome.franmg-01km30+0006:05.fa S True
-   historic.arome.franmg-01km30+0006:05.fa X True
-   ```
-   and can then be used like 
+- `in_dir_path`: files from different folders, same band:
    ```python
-      for fname,band,read_tmat in combinations :
-         read_tmat,dict_Tmatrix = operadar(filename=fname,
-                                           read_tables=read_tmat,
-                                           radar_band=band,
-                                           get_more_details=True,
-                                           )
-
+   read_tables, tables = True, {}
+   for fpath, fname in itertools.product(['xp_arome/GOV2/', 'xp_arome/GOV5/'], fname_list):
+       read_tables, tables = operadar(filename=fname, configuration=config, in_dir_path=fpath,
+                                      read_tables=read_tables, tables_content=tables)
    ```
-- `out_dir_path` and `in_dir_path` : similarly, one may want to store the output files in different folders depending on the radar band...
-   ```python
-      for band in radar_band :
-         read_tables=True
-         dict_Tmatrix={}
-         outPath = f'/home/my_path/output/{band}band_simus/'
-         for fname in fname_list :
-            read_tables,dict_Tmatrix = operadar(filename=fname,
-                                                 read_tables=read_tmat,
-                                                 radar_band=band,
-                                                 Tmatrix_params=dict_Tmatrix,
-                                                 out_dir_path=outPath,
-                                                )
-
-   ```
-   ... or provide files from different folders :
-   ```python
-      fpath_list = ['xp_arome/GOV2/',
-                    'xp_arome/GOV5/',
-                   ]
-      fname_list = ['historic.arome.franmg-01km30+0006:00.fa',
-                    'historic.arome.franmg-01km30+0006:05.fa',
-                   ]
-      combinations = list(itertools.product(fpath_list,fname_list))
-      band='X'
-      read_tables=True
-      dict_Tmatrix={}
-      for fpath,fname in combinations :
-         read_tables,dict_Tmatrix = operadar(filename=fname,
-                                             read_tables=read_tmat,
-                                             radar_band=band,
-                                             Tmatrix_params=dict_Tmatrix,
-                                             in_dir_path=fpath,
-                                             )
-
-   ```
-

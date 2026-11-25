@@ -1,15 +1,25 @@
 # OPERADAR — Installation Guide
 
-OPERADAR requires **Python 3.12** and must be installed in an isolated virtual environment.  
-This guide provides **copy-paste safe**, step-by-step instructions
+OPERADAR requires **Python 3.12 or 3.13** and must be installed in an isolated virtual environment.
+This guide provides **copy-paste safe**, step-by-step instructions.
+
+> Python 3.14 is not supported yet: the library that reads the AROME `.fa` files (`falfilfa4py`, used by
+> `epygram`) has no package for it, so `pip install` refuses Python 3.14 with
+> *"requires a different Python"*. Python 3.10 and 3.11 are not supported either.
+
 ## Prerequisites
 
-- **Python 3.12** (verify with `python3 --version`)
+- **Python 3.12 or 3.13** (verify with `python3 --version`). If your system Python is another version, see
+  [Getting Python 3.12](#getting-python-312) below.
 - **venv** (included with Python)
 - **Git**
-- For HPC at Météo France (belenos), add in the `.gitconfig` file :
+- No compiler is needed for OPERADAR itself: all the dependencies (including `epygram` and the FA library)
+  are installed as ready-made packages by `pip`. A Fortran compiler is only needed to generate the lookup
+  tables (see [Generation of the lookup tables](https://github.com/UMR-CNRM/operadar/wiki/Generation-of-the-lookup-tables)).
+- For HPC at Météo France (belenos), if `git clone` fails with a certificate error, disable the certificate
+  check for GitHub only (and not for every server), in the `.gitconfig` file:
 ```bash
-[http]
+[http "https://github.com/"]
         sslVerify = false
 ```
 
@@ -25,7 +35,7 @@ This guide provides **copy-paste safe**, step-by-step instructions
    cd $HOME/virtual_envs
    ```
 
-2. **Create the virtual environment**:
+2. **Create the virtual environment** (use `python3.12` or `python3.13` if `python3` is another version):
    ```bash
    python3 -m venv operadar_env
    ```
@@ -35,14 +45,15 @@ This guide provides **copy-paste safe**, step-by-step instructions
    source operadar_env/bin/activate
    ```
 
-4. **Verify the activation** (it should point to `.../operadar_env/bin/python`):
+4. **Verify the activation** (it should point to `.../operadar_env/bin/python`, version 3.12 or 3.13):
    ```bash
    which python
+   python --version
    ```
 
-5. **Upgrade packaging tools**:
+5. **Upgrade pip**:
    ```bash
-   pip install -U pip setuptools wheel build
+   pip install -U pip setuptools wheel
    ```
 
 6. **Clone the repository**:
@@ -52,14 +63,21 @@ This guide provides **copy-paste safe**, step-by-step instructions
    cd operadar
    ```
 
-7. **Install OPERADAR in editable mode** (changes to source code are immediately active):
+7. **Install OPERADAR in editable mode** (about 2 minutes):
    ```bash
    pip install --prefer-binary -e .
    ```
+   The editable mode (`-e`) is **required**: operadar reads the configuration files in `configFiles/` of the
+   cloned repository, and changes to the source code are immediately active.
+   To also run the tests, use `pip install --prefer-binary -e ".[dev]"` (adds `pytest`).
 
 8. **Verify the installation**:
    ```bash
-   python -c "import operadar; print('OPERADAR imported successfully')"
+   python -c "import operadar, epygram; print('OPERADAR OK, epygram', epygram.__version__)"
+   ```
+   Optionally, run the tests from the root of the repository (after `pip install -e ".[dev]"`):
+   ```bash
+   pytest
    ```
 
 9. **Deactivate when finished** (optional):
@@ -71,7 +89,7 @@ This guide provides **copy-paste safe**, step-by-step instructions
 
 To verify your installation in a new terminal later:
 
-1. **Activate your environment** (choose the one you used):
+1. **Activate your environment**:
    ```bash
    source $HOME/virtual_envs/operadar_env/bin/activate
    ```
@@ -83,9 +101,32 @@ To verify your installation in a new terminal later:
 
 ---
 
+## <a name="getting-python-312"></a>Getting Python 3.12
+
+If `python3 --version` gives another version (e.g. 3.14 on recent Linux distributions) and no
+`python3.12` / `python3.13` command is available:
+
+- **On an HPC**: load a module, e.g. `module load python/3.12.12` (belenos), and check `module avail python`.
+- **With uv** (no administrator rights needed): install [uv](https://docs.astral.sh/uv/), then replace steps 2
+  to 5 by
+  ```bash
+  uv venv --python 3.12 operadar_env     # downloads Python 3.12 if needed
+  source operadar_env/bin/activate
+  uv pip install pip                     # so that the "pip" commands of the next steps work
+  ```
+- **With conda**: `conda create -n operadar_env python=3.12` then `conda activate operadar_env`, and continue
+  at step 5. Do not mix conda and venv: install everything with `pip` inside this conda environment.
+
 ## Notes
 
-- **Editable install** (`-e .`): This installs OPERADAR in development mode, so changes to the source code take effect immediately without needing to reinstall.
+- **Editable install** (`-e .`): installs OPERADAR in development mode, so changes to the source code take
+  effect immediately without reinstalling. It is also needed to find the `configFiles/` directory.
+- **Run operadar from the root of the repository**: the paths of the configuration files
+  (`./modelFiles/`, `./operadarFiles/`, `./tables_generator/tables/`) are relative to it.
+- **Lookup tables**: they are not included in the repository (about 17 GB for the David2026PhD
+  configuration). Generate them, or ask for them (see the [Home](https://github.com/UMR-CNRM/operadar/wiki) page).
+- **Dependency conflicts**: install OPERADAR in its own environment. If you add other packages to it, `pip check`
+  lists the conflicts, if any.
 
 
 ## Running OPERADAR

@@ -16,7 +16,7 @@ To work properly `operadar` requires the following elements or files :
 * Lookup tables (created beforehand with the table generator executable). 
 
 ### OUTPUTs
-The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see [Execution of the forward operator](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-the-forward-operator) for more).
+The output fields are stored in a `.nc` file. An `--append` option is available to write the dual-pol fields into the input model file (see [Execution of the forward operator](https://github.com/UMR-CNRM/operadar/wiki/Execution-of-operadar) for more).
 * X/Y grid horizontal coordinates (1D)
 * model pressure levels vertical coordinates (1D)
 * latitude/longitude fields (2D)
@@ -25,8 +25,11 @@ The output fields are stored in a `.nc` file. An `--append` option is available 
 * temperature, altitude, contents and concentrations fields (3D)
 * dataset attributes such as the horizontal resolution, the options used to compute the mixed-phase or simulate the radar data.
 
+To check and analyse the outputs (CFADs as in David et al. 2025, quick look and sanity checks, cross-sections,
+comparison of two runs, storm swaths), see [Plot tools](https://github.com/UMR-CNRM/operadar/wiki/Plot-tools).
+
 ### How to get the tables
-* you can generate the tables using the operadar/generate_tables.sh
+* you can generate the tables with `generate_tables.sh` (see [Generation of the lookup tables](https://github.com/UMR-CNRM/operadar/wiki/Generation-of-the-lookup-tables) and the predefined [Lookup table configurations](https://github.com/UMR-CNRM/operadar/wiki/Lookup-table-configurations))
 * at Météo-France you can access the default tables on HPC or Lustre (contact clotilde.augros@meteo.fr)
 
 ### Available radar bands :satellite: 
