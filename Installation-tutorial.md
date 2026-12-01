@@ -137,11 +137,6 @@ The history of the `master` branch was rewritten on 25 November and 1 December 2
 only the identifiers (hashes) of recent commits. Resync a clone made before 1 December 2026 once with the
 following commands, **instead of** `git pull`:
 
-*Activate the environment*:
-   ```bash
-   source operadar_env/bin/activate
-   ```
-*Reset*:
 ```bash
 git stash                          # only if you have local changes (e.g. configuration files)
 git fetch origin
