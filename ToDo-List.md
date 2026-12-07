@@ -5,9 +5,9 @@ Microphysics options
 - [ ] multiple pristine ice crystals options (from C. Barthe)
 
 Model compatibility
-- [] different MesoNH (versions, profile ou after diag) and AROME files types (DDH netcdf, AROME files from HARMONIE/ALARO ?)
-- [] ICON-D2 ?
-- [] WRF-Thompson ? (branch E. Busquets ?)
+- [ ] different MesoNH (versions, profile ou after diag) and AROME files types (DDH netcdf, AROME files from HARMONIE/ALARO ?)
+- [ ] ICON-D2 ?
+- [ ] WRF-Thompson ? (branch E. Busquets ?)
 
 Geometry
 - [ ] add the radar geometry option (with elevations and beam filtering with gaussian)
