@@ -1,10 +1,21 @@
 # To Do
-- [ ] find a way to read the ice concentration in AROME file ?
+Microphysics options
+- [ ] compute pristine ice concentration for AROME files
+- [ ] full 2-moment options
+- [ ] multiple pristine ice crystals options (from C. Barthe)
+
+Model compatibility
+- [] different MesoNH (versions, profile ou after diag) and AROME files types (DDH netcdf, AROME files from HARMONIE/ALARO ?)
+- [] ICON-D2 ?
+- [] WRF-Thompson ? (branch E. Busquets ?)
+
+Geometry
 - [ ] add the radar geometry option (with elevations and beam filtering with gaussian)
-- [x] link this project with tmatrix DPOLSIMUL git (which produces the required tables !)
+- [ ] add flight track with varying altitude (for RASTA)
+
+Other
 - [ ] put Tmatrix tables online so that every one can get them (linked with David et al 2025 ?)
 - [ ] put one MesoNh and one AROME example test files
-- [ ] check with A. Mary (installation via pip => package operadar) + T. Lestang (clean code)
 - [x] Add "How to cite this code"
 
 
