@@ -17,9 +17,3 @@ Other
 - [ ] put Tmatrix tables online so that every one can get them (linked with David et al 2025 ?)
 - [ ] put one MesoNh and one AROME example test files
 - [x] Add "How to cite this code"
-
-
-# To do Cloe
-- [ ] explicitly compute the concentration for 1 moment species
-- [x] check radar band consistency if operdar used within a loop
-- [x] add a way to reinject the compute dpol fields into the input file
